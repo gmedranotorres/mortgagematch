@@ -200,17 +200,17 @@ By next Sunday we aim to have a small but real proof for Illinois 2024:
 
 ## Questions
 
-1. For the first version, is it okay if we focus only on “originated” and “denied” outcomes and treat other outcomes as “excluded,” as long as we clearly document that decision?
+1) For the first version, is it okay if we focus only on “originated” and “denied” outcomes and treat other outcomes as “excluded,” as long as we clearly document that decision?
 
-2. Is the county level a good default for matching and reporting, even though it is less detailed than smaller geographic areas?
+2) Is the county level a good default for matching and reporting, even though it is less detailed than smaller geographic areas?
 
-3. For lender comparisons, what minimum count would you recommend before we show a lender in a county table (for example, 30 or 50 records)?
+3) For lender comparisons, what minimum count would you recommend before we show a lender in a county table (for example, 30 or 50 records)?
 
-4. For the American Community Survey, is starting with about 10–20 county indicators a reasonable size for the first version, or should we start smaller?
+4) For the American Community Survey, is starting with about 10–20 county indicators a reasonable size for the first version, or should we start smaller?
 
-5. For the Freddie Mac mortgage rate series, is using a simple yearly average for 2024 a reasonable way to add market context?
+5) For the Freddie Mac mortgage rate series, is using a simple yearly average for 2024 a reasonable way to add market context?
 
-6. For interactivity, is a CLI plus a saved HTML report enough for a strong prototype, assuming the report is clear and reproducible?
+6) For interactivity, is a CLI plus a saved HTML report enough for a strong prototype, assuming the report is clear and reproducible?
 
 ---
 
