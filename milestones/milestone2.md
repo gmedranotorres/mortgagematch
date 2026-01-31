@@ -13,11 +13,15 @@ Our project will build an interactive CLI program that also generates a simple H
 ### Data Source #1: Home Mortgage Disclosure Act (Public Modified Loan Application Register) — 2024
 
 Source URL: https://ffiec.cfpb.gov/data-publication/modified-lar
+
 Documentation: https://ffiec.cfpb.gov/documentation/publications/modified-lar/resources/supporting-resources
 
 Source Type: **Bulk Data**
+
 Number of Records (rows): **394,445** (Illinois, 2024)
+
 Total Attributes in Raw Data (columns): **85**
+
 Attributes Used in Analysis (columns) = **30**
 
 Current Status: We downloaded the full 2024 HMDA Modified LAR bulk file and processed it using a chunk-based data ingestion and filtering process implemented in Python using pandas to handle the file size efficiently. The data were filtered to a single state (Illinois) during ingestion and saved as a Parquet file to improve performance and reproducibility. We selected a focused subset of 30 variables related to loan outcomes, applicant characteristics, loan approval and risk-related variables, and property information.
@@ -136,19 +140,6 @@ Missing data rules:
 
 ## Project Plan
 
-### Where we are right now vs where we want to be by the Milestone 2 deadline
-
-#### Where we are right now (today)
-- We have finalized scope and data sources, but we are **at the beginning technically**:
-  - No data downloaded yet
-  - No scripts for download/clean/join/report
-  - No joins proven
-  - No output generated
-  - No tests written
-
-#### Where we want to be by next Sunday (Milestone 2 deadline)
-By next Sunday we aim to have a small but real proof for Illinois 2024:
-
 1) Data in hand (downloaded and saved locally)
 - HMDA 2024 loan-level file downloaded and filtered to Illinois
 - HMDA 2024 institution file downloaded
@@ -201,6 +192,8 @@ By next Sunday we aim to have a small but real proof for Illinois 2024:
 5) For the Freddie Mac mortgage rate series, is using a simple yearly average for 2024 a reasonable way to add market context?
 
 6) For interactivity, is a CLI plus a saved HTML report enough for a strong prototype, assuming the report is clear and reproducible?
+
+7) Would it be appropriate to use Parquet files instead of CSV files to handle the data more efficiently (for example, when chunking large datasets)?
 
 ---
 
