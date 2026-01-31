@@ -12,27 +12,17 @@ Our project will build an interactive CLI program that also generates a simple H
 
 ### Data Source #1: Home Mortgage Disclosure Act (Public Modified Loan Application Register) — 2024
 
-Source URL: https://ffiec.cfpb.gov/data-publication/modified-lar/2024  
-Source Type: Bulk download (public file on the Home Mortgage Disclosure Act platform)  
-Approximate Number of Records (rows): **To be confirmed** after downloading and filtering to Illinois  
-Approximate Number of Attributes (columns): **To be confirmed** after downloading; we will use a small set of columns for the first version  
+Source URL: https://ffiec.cfpb.gov/data-publication/modified-lar
+Documentation: https://ffiec.cfpb.gov/documentation/publications/modified-lar/resources/supporting-resources
 
-Current Status (as of today):
-- We have identified this as the core dataset, but we have **not downloaded or explored it yet**.
-- By next Sunday (Milestone 2 deadline), we plan to download 2024 data and confirm the exact fields we will use for the first version.
+Source Type: **Bulk Data**
+Number of Records (rows): **394,445** (Illinois, 2024)
+Total Attributes in Raw Data (columns): **85**
+Attributes Used in Analysis (columns) = **30**
 
-What we plan to use from it (first version):
-- Outcome (originated vs denied)
-- County in Illinois
-- Lender identifier (Legal Entity Identifier)
-- Loan amount
-- Applicant income (if available in the public file)
-- Loan purpose (home purchase vs refinance)
-- Optional: loan type (only if it is consistently available)
+Current Status: We downloaded the full 2024 HMDA Modified LAR bulk file and processed it using a chunk-based data ingestion and filtering process implemented in Python using pandas to handle the file size efficiently. The data were filtered to a single state (Illinois) during ingestion and saved as a Parquet file to improve performance and reproducibility. We selected a focused subset of 30 variables related to loan outcomes, applicant characteristics, loan approval and risk-related variables, and property information.
 
-Challenges / uncertainty:
-- Large file size, so we will need to process it carefully.
-- Some fields can be missing or coded; we will keep the first version simple and document what we exclude.
+Challenges: The HMDA dataset is very large, and many variables are only reported for certain types of loans. Because of this, important fields such as interest rate, debt-to-income ratio, and loan-to-value ratio are missing from many observations. To make the data easier to work with, we converted the raw text file into Parquet format and limited the analysis to a smaller set of relevant variables. Another challenge is that many values in HMDA are reported using numeric codes or are marked as not applicable, especially for denial reasons. We also need to carefully define which loans are included in the analysis so that comparisons across lenders and applicant groups are fair and meaningful. In later steps, we will apply clear sample restrictions and perform additional checks to make sure our results are reliable.
 
 ---
 
