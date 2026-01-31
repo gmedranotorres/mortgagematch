@@ -1,0 +1,7 @@
+This is the first glimpse of the first data sources, we can then decide to choose more years or to modify the code to extract the data directly from the source. 
+
+The raw data is 2024_combined_mlar_header.txt
+
+'outputs' folder: what we obtain with analysis_hmda_il_2024.py
+
+The initial analysis of the raw data started with the file: code-to-read-lar-data.py
