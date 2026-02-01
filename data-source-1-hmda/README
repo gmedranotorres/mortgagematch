@@ -1,5 +1,6 @@
 This is the first glimpse of the first data sources, we can then decide to choose more years or to modify the code to extract the data directly from the source. 
 
-The raw data is 2024_combined_mlar_header.txt which is in local, not here.
+The raw data is 2024_combined_mlar_header.txt which is in local, not here. Raw file ignore because its size is more than 2GB:
+echo "data-source-1-hmda/2024_combined_mlar_header.txt" >> .gitignore
 
 The initial analysis of the raw data started with the file: code-to-read-lar-data.py
