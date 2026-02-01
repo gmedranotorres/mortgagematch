@@ -1,5 +1,22 @@
+# Python
 __pycache__/
-.venv/
 *.pyc
+*.pyo
+*.pyd
+*.egg-info/
+.dist-info/
+.venv/
+
+# Data
+data/raw/
+data/processed/
+reports/
+
+# OS/editor
 .DS_Store
-data-source-1-hmda/2024_combined_mlar_header.txt
+.vscode/
+.idea/
+
+# uv
+.uv/
+uv.lock
