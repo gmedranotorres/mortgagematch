@@ -9,20 +9,15 @@ def county_profile_table(df, income_band, loan_band, top=10, min_rows=10):
     sub = df[(df["income_band"] == income_band) & (df["loan_amount_band"] == loan_band)].copy()
 
     # If there are zero rows in this segment, stop
-    if len(sub) == 0:
+    if sub.empty:
         return None
 
     # 2) Group by county and compute:
     #    - n = how many loans in this segment
     #    - denial_rate = 1 - approval rate
-    out = (
-        sub.groupby(["county_name", "county_code"])
-           .agg(
-               n=("outcome_binary", "size"),
-               denial_rate=("outcome_binary", lambda s: 1 - s.mean())
-           )
-           .reset_index()
-    )
+    out = (sub.groupby(["county_code"]).agg(
+           n=("outcome_binary", "size"),
+           denial_rate=("outcome_binary", lambda s: 1 - s.mean())).reset_index())
 
     # 3) Drop tiny groups (but use a smaller cutoff than 30)
     out = out[out["n"] >= min_rows].copy()
