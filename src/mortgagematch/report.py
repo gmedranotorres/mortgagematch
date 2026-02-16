@@ -28,7 +28,7 @@ def county_profile_table(df, income_band, loan_band, top=10, min_rows=10):
 
     # 4) Sort and keep top counties
     out = out.sort_values(["denial_rate", "n"], ascending=[False, False]).head(top)
-    out["denial_rate"] = out["denial_rate"].round(4)
+    out["denial_rate"] = (out["denial_rate"].round(4).map("{:.2%}".format))
 
     return out
 
@@ -85,14 +85,14 @@ def main():
     summary = df["outcome"].value_counts().reset_index()
     summary.columns = ["outcome", "count"]
     total = summary["count"].sum()
-    summary["rate"] = (summary["count"] / total).round(4)
+    summary["rate"] = ((summary["count"] / total).round(4).map("{:.2%}".format))
 
     # -----------------------------
     # Step 6: county table (top 10 by denial rate)
     # -----------------------------
     county = df.groupby("county_code")["outcome_binary"].agg(["count", "mean"]).reset_index()
     county = county.rename(columns={"count": "n", "mean": "orig_rate"})
-    county["denial_rate"] = (1 - county["orig_rate"]).round(4)
+    county["denial_rate"] = ((1 - county["orig_rate"]).round(4).map("{:.2%}".format))
 
     # remove Unknown from ranking
     county = county[county["county_code"] != "Unknown"].copy()
@@ -113,7 +113,7 @@ def main():
     # -----------------------------
     lenders = df.groupby("lei")["outcome_binary"].agg(["count", "mean"]).reset_index()
     lenders = lenders.rename(columns={"count": "n", "mean": "orig_rate"})
-    lenders["denial_rate"] = (1 - lenders["orig_rate"]).round(4)
+    lenders["denial_rate"] = ((1 - lenders["orig_rate"]).round(4).map("{:.2%}".format))
 
     # only keep lenders with enough rows
     lenders = lenders[lenders["n"] >= MIN_LENDER_N].copy()
@@ -134,7 +134,7 @@ def main():
     # -----------------------------
     income_table = df.groupby("income_band")["outcome_binary"].agg(["count", "mean"]).reset_index()
     income_table = income_table.rename(columns={"count": "n", "mean": "orig_rate"})
-    income_table["denial_rate"] = (1 - income_table["orig_rate"]).round(4)
+    income_table["denial_rate"] = ((1 - income_table["orig_rate"]).round(4).map("{:.2%}".format))
     income_table = income_table.sort_values("n", ascending=False)
     income_table = income_table[["income_band", "n", "denial_rate"]]
 
@@ -143,7 +143,7 @@ def main():
     # -----------------------------
     loan_table = df.groupby("loan_amount_band")["outcome_binary"].agg(["count", "mean"]).reset_index()
     loan_table = loan_table.rename(columns={"count": "n", "mean": "orig_rate"})
-    loan_table["denial_rate"] = (1 - loan_table["orig_rate"]).round(4)
+    loan_table["denial_rate"] = ((1 - loan_table["orig_rate"]).round(4).map("{:.2%}".format))
     loan_table = loan_table.sort_values("n", ascending=False)
     loan_table = loan_table[["loan_amount_band", "n", "denial_rate"]]
 
