@@ -2,11 +2,10 @@
 
 ## Abstract
 
-MortgageMatch is a consumer-focused, beginner-friendly project that helps people understand mortgage outcomes in the United States using public data. Getting a mortgage is one of the biggest decisions in everyday life, but many people have little visibility into how approval and denial patterns vary by location, by loan size, by income range, and by lender.
+MortgageMatch is a beginner project that helps people understand mortgage outcomes in the United States using public data. Getting a mortgage is one of the biggest decisions in everyday life, but many people have little visibility into how approval and denial patterns vary by location, by loan size, by income range, and by lender.
 
-Our project will build an interactive CLI program that also generates a simple HTML report. For our first version, we will focus on **Illinois**, summarize results at the **county** level, and use **one year (2024)** to keep the data manageable and the results easy to explain. Users will be able to select a county (optional) and a simple borrower profile (income band, loan amount band, and loan purpose). Outputs will show both **rates and counts**, and we will use minimum sample-size rules to avoid misleading comparisons. 
+Our project will build an interactive CLI program that also generates a simple HTML report. For our first version, we will focus on **Illinois**, summarize results at the **county** level, and use **one year (2024)** to keep the data manageable and the results easy to explain. Users will be able to select a county and a simple borrower profile (income band, loan amount band, and loan purpose). Outputs will show both **rates and counts**, and we will use minimum sample-size rules to avoid misleading comparisons. 
 
----
 
 ## Data Sources
 
@@ -16,30 +15,28 @@ Source URL: https://ffiec.cfpb.gov/data-publication/modified-lar
 
 Documentation: https://ffiec.cfpb.gov/documentation/publications/modified-lar/resources/supporting-resources
 
-Source Type: **Bulk Data**
+Source Type: **API**
 
-Number of Records (rows): **268,665** (Illinois, 2024)
+Number of Records (rows): **268665** (Illinois, 2024)
 
 Total Attributes in Raw Data (columns): **85**
 
 Attributes Used in Analysis (columns) = **28**
 
-Current Status: We downloaded the full 2024 HMDA Modified LAR bulk file and processed it using a chunk-based data ingestion and filtering process implemented in Python using pandas to handle the file size efficiently. The data were filtered to a single state (Illinois) during ingestion and saved as a Parquet file to improve performance and reproducibility. We selected a focused subset of 30 variables related to loan outcomes, applicant characteristics, loan approval and risk-related variables, and property information.
+Current Status: We downloaded the full 2024 HMDA Modified LAR using an API, the data were filtered to a single state (Illinois) during ingestion and saved as a CSV file. We selected a subset of about 10 variables related to loan outcomes, applicant characteristics, loan approval and risk-related variables, and property information.
 
-Challenges: The HMDA dataset is very large, and many variables are only reported for certain types of loans. Because of this, important fields such as interest rate, debt-to-income ratio, and loan-to-value ratio are missing from many observations. To make the data easier to work with, we converted the raw text file into Parquet format and limited the analysis to a smaller set of relevant variables. Another challenge is that many values in HMDA are reported using numeric codes or are marked as not applicable, especially for denial reasons. We also need to carefully define which loans are included in the analysis so that comparisons across lenders and applicant groups are fair and meaningful. In later steps, we will apply clear sample restrictions and perform additional checks to make sure our results are reliable.
+Challenges: The HMDA dataset is very large, and many variables are only reported for certain types of loans. Because of this, important fields such as interest rate, debt-to-income ratio, and loan-to-value ratio are missing from many observations. Another challenge is that many values in HMDA are reported using numeric codes or are marked as not applicable, especially for denial reasons. We also need to carefully define which loans are included in the analysis so that comparisons across lenders and applicant groups are fair and meaningful. In later steps, we will apply clear sample restrictions and perform additional checks to make sure our results are reliable.
 
----
 
 ### Data Source #2: Home Mortgage Disclosure Act (Institution Information for Lender Names) — 2024
 
 Source URL: https://ffiec.cfpb.gov/data-publication/snapshot-national-loan-level-dataset/2024  
-Source Type: Bulk download (public institution file published with annual releases)  
-Approximate Number of Records (rows): **To be confirmed** after download (one row per reporting lender)  
-Approximate Number of Attributes (columns): **To be confirmed** after download  
+Source Type: **API** 
+Approximate Number of Records (rows): **4922** after download (one row per lender)  
+Approximate Number of Attributes (columns): **2** (lei and lender name)  
 
-Current Status (as of today):
-- We have identified this dataset for lender names, but we have **not downloaded or explored it yet**.
-- By next Sunday, we plan to download the 2024 institution file(s) and confirm which field(s) provide the lender’s display name.
+Current Status:
+- This dataset is to identify to which lender correspond each lei.
 
 How we will use it:
 - Join lender names to loan application records using the lender’s Legal Entity Identifier.
