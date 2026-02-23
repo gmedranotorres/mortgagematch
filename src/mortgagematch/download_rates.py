@@ -1,7 +1,7 @@
 import csv
 import requests
 
-from mortgagematch.config import RAW_DIR, DEFAULT_YEAR
+from .config import RAW_DIR, DEFAULT_YEAR
 
 #base link which download the timeseries data for rates
 URL = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=MORTGAGE30US"

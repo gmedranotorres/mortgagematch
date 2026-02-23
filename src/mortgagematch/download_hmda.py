@@ -1,7 +1,5 @@
-import os
 import requests
-
-from mortgagematch.config import DEFAULT_YEAR
+from .config import RAW_DIR, DEFAULT_YEAR
 
 
 def main():
@@ -22,10 +20,9 @@ def main():
         return
 
     #saving the CSV file
-    os.makedirs("data/raw", exist_ok=True)
-    out_file = f"data/raw/hmda_{year}.csv"
-    with open(out_file, "wb") as f:
-        f.write(response.content)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
+    out_file = RAW_DIR / f"hmda_{year}.csv"
+    out_file.write_bytes(response.content)
 
 if __name__ == "__main__":
     main()

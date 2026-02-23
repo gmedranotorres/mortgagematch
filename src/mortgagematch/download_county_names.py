@@ -1,8 +1,9 @@
 import pandas as pd
 import requests
-from pathlib import Path
+from .config import RAW_DIR
 
-OUT = Path("data/raw/il_county_names.csv")
+
+OUT = RAW_DIR / "il_county_names.csv"
 
 def main():
     IL_STATE_FIPS = "17"
@@ -25,7 +26,7 @@ def main():
     df = df[["county_code", "NAME"]]
 
     # Saving the file
-    OUT.parent.mkdir(parents=True, exist_ok=True)
+    RAW_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT, index=False)
 
 if __name__ == "__main__":
