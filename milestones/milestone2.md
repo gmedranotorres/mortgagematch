@@ -18,11 +18,11 @@ Documentation: https://ffiec.cfpb.gov/documentation/publications/modified-lar/re
 
 Source Type: **Bulk Data**
 
-Number of Records (rows): **394,445** (Illinois, 2024)
+Number of Records (rows): **268,665** (Illinois, 2024)
 
 Total Attributes in Raw Data (columns): **85**
 
-Attributes Used in Analysis (columns) = **30**
+Attributes Used in Analysis (columns) = **28**
 
 Current Status: We downloaded the full 2024 HMDA Modified LAR bulk file and processed it using a chunk-based data ingestion and filtering process implemented in Python using pandas to handle the file size efficiently. The data were filtered to a single state (Illinois) during ingestion and saved as a Parquet file to improve performance and reproducibility. We selected a focused subset of 30 variables related to loan outcomes, applicant characteristics, loan approval and risk-related variables, and property information.
 
