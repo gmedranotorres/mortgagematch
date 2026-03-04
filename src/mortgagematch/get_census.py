@@ -7,11 +7,14 @@ ACS_YEAR = 2022
 STATE_FIPS = "17"
 BASE = f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5"
 
-#we may add more factors later, depending on our need
-VARS = {"B01003_001E": "population","B19013_001E": "median_household_income",
-    "B17001_002E": "poverty_count","B17001_001E": "poverty_universe",
-    "B23025_005E": "unemployed","B23025_003E": "labor_force",
-    "B25003_002E": "owner_occupied","B25003_001E": "occupied_housing_units",}
+#we are keeping more factors now for any need later
+VARS = {
+    "B01003_001E": "population", "B19013_001E": "median_household_income","B17001_002E": "poverty_count",
+    "B17001_001E": "poverty_universe","B23025_005E": "unemployed","B23025_003E": "labor_force","B15003_022E": "bachelors",
+    "B15003_023E": "masters","B15003_024E": "professional","B15003_025E": "doctorate","B15003_001E": "education_universe",
+    "B25003_002E": "owner_occupied","B25003_003E": "renter_occupied","B25003_001E": "occupied_housing_units",
+    "B25064_001E": "median_gross_rent","B25077_001E": "median_home_value",
+}
 
 
 def get_acs_il_counties():
@@ -37,8 +40,15 @@ def get_acs_il_counties():
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
     # computing the ratios which will be used for visualization
-    df["poverty_rate"] = (df["poverty_count"] / df["poverty_universe"])
-    df["homeownership_rate"] = (df["owner_occupied"] / df["occupied_housing_units"])
+ 
+    df["poverty_rate"] = (df["poverty_count"] / df["poverty_universe"]).round(4)
+    df["unemployment_rate"] = (df["unemployed"] / df["labor_force"]).round(4)
+
+    df["bachelors_plus"] = (df["bachelors"] + df["masters"] + df["professional"] + df["doctorate"])
+    df["bachelors_plus_rate"] = (df["bachelors_plus"] / df["education_universe"]).round(4)
+
+    df["homeownership_rate"] = (df["owner_occupied"] / df["occupied_housing_units"]).round(4)
+
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     (RAW_DIR / "acs_il_county.csv").write_text(df.to_csv(index=False))
