@@ -1,1 +1,3 @@
 
+For files, run them from src folder:
+gabriela@Gabrielas-MacBook-Air src % uv run python -m mortgagematch.processed
