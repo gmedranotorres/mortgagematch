@@ -8,7 +8,7 @@ county_path = RAW_DIR / "il_county_names.csv"
 lenders_path = RAW_DIR / "hmda_lenders_2024.csv"
 
 #important columns
-keep_cols = ["lei", "action_taken", "state_code", "county_code","loan_amount", "income", "loan_purpose"]
+keep_cols = ["lei", "action_taken", "state_code", "county_code","loan_amount", "income", "loan_purpose", "applicant_age"]
 hmda = pd.read_csv(hmda_file, usecols=keep_cols)
 
 #IL, originated and denied loans
@@ -20,8 +20,8 @@ hmda["income"] = pd.to_numeric(hmda["income"])
 hmda["loan_amount"] = pd.to_numeric(hmda["loan_amount"])
 
 def income_band(x):
-    if pd.isna(x):
-        return "missing"
+    #if pd.isna(x):
+        #return "missing"
     if x < 50:
         return "<50k"
     if x < 100:
