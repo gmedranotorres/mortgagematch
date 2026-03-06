@@ -20,8 +20,6 @@ hmda["income"] = pd.to_numeric(hmda["income"])
 hmda["loan_amount"] = pd.to_numeric(hmda["loan_amount"])
 
 def income_band(x):
-    #if pd.isna(x):
-        #return "missing"
     if x < 50:
         return "<50k"
     if x < 100:
