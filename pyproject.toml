@@ -11,6 +11,8 @@ dependencies = [
   "geopandas>=1.1.2",
   "folium>=0.20.0",
   "dash>=4.0.0",
+  "polars>=1.38.1",
+  "altair>=6.0.0",
 ]
 
 [project.optional-dependencies]

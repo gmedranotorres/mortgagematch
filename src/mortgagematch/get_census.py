@@ -69,6 +69,7 @@ def get_il_county_names():
     # now adding the state code before the the above to make it consistent
     df["county_code"] = STATE_FIPS + df["county"]
     df = df[["county_code", "NAME"]].rename(columns={"NAME": "county_name"})
+    df["county_name"] = df["county_name"].str.removesuffix(", Illinois")
 
     RAW_DIR.mkdir(parents=True, exist_ok=True)
     (RAW_DIR / "il_county_names.csv").write_text(df.to_csv(index=False))

@@ -1,529 +1,529 @@
 ,county_name,loan_amount_band,n_apps,n_denied,denial_rate
-0,"Adams County, Illinois",150k-300k,251,28,11.16
-1,"Adams County, Illinois",1M-1.5M,2,1,50.0
-2,"Adams County, Illinois",2M+,1,0,0.0
-3,"Adams County, Illinois",300k-500k,53,7,13.21
-4,"Adams County, Illinois",500k-750k,10,1,10.0
-5,"Adams County, Illinois",<150k,548,112,20.44
-6,"Alexander County, Illinois",150k-300k,11,6,54.55
-7,"Alexander County, Illinois",<150k,53,28,52.83
-8,"Bond County, Illinois",1.5M-2M,1,1,100.0
-9,"Bond County, Illinois",150k-300k,94,18,19.15
-10,"Bond County, Illinois",2M+,1,0,0.0
-11,"Bond County, Illinois",300k-500k,28,5,17.86
-12,"Bond County, Illinois",500k-750k,6,0,0.0
-13,"Bond County, Illinois",<150k,214,63,29.44
-14,"Boone County, Illinois",1.5M-2M,2,1,50.0
-15,"Boone County, Illinois",150k-300k,477,78,16.35
-16,"Boone County, Illinois",1M-1.5M,1,0,0.0
-17,"Boone County, Illinois",300k-500k,145,14,9.66
-18,"Boone County, Illinois",500k-750k,28,3,10.71
-19,"Boone County, Illinois",750k-1M,3,0,0.0
-20,"Boone County, Illinois",<150k,678,240,35.4
-21,"Brown County, Illinois",150k-300k,4,1,25.0
-22,"Brown County, Illinois",300k-500k,1,0,0.0
-23,"Brown County, Illinois",750k-1M,1,1,100.0
-24,"Brown County, Illinois",<150k,19,3,15.79
-25,"Bureau County, Illinois",150k-300k,136,24,17.65
-26,"Bureau County, Illinois",1M-1.5M,1,0,0.0
-27,"Bureau County, Illinois",2M+,1,0,0.0
-28,"Bureau County, Illinois",300k-500k,17,3,17.65
-29,"Bureau County, Illinois",500k-750k,5,0,0.0
-30,"Bureau County, Illinois",<150k,431,80,18.56
-31,"Calhoun County, Illinois",150k-300k,18,5,27.78
-32,"Calhoun County, Illinois",1M-1.5M,1,0,0.0
-33,"Calhoun County, Illinois",300k-500k,2,0,0.0
-34,"Calhoun County, Illinois",500k-750k,1,0,0.0
-35,"Calhoun County, Illinois",<150k,57,6,10.53
-36,"Carroll County, Illinois",150k-300k,50,6,12.0
-37,"Carroll County, Illinois",300k-500k,12,1,8.33
-38,"Carroll County, Illinois",500k-750k,6,1,16.67
-39,"Carroll County, Illinois",750k-1M,4,0,0.0
-40,"Carroll County, Illinois",<150k,146,45,30.82
-41,"Cass County, Illinois",150k-300k,27,3,11.11
-42,"Cass County, Illinois",300k-500k,1,0,0.0
-43,"Cass County, Illinois",<150k,153,25,16.34
-44,"Champaign County, Illinois",1.5M-2M,4,0,0.0
-45,"Champaign County, Illinois",150k-300k,1188,113,9.51
-46,"Champaign County, Illinois",1M-1.5M,9,1,11.11
-47,"Champaign County, Illinois",2M+,21,1,4.76
-48,"Champaign County, Illinois",300k-500k,433,44,10.16
-49,"Champaign County, Illinois",500k-750k,82,5,6.1
-50,"Champaign County, Illinois",750k-1M,21,1,4.76
-51,"Champaign County, Illinois",<150k,1745,416,23.84
-52,"Christian County, Illinois",150k-300k,108,11,10.19
-53,"Christian County, Illinois",2M+,1,0,0.0
-54,"Christian County, Illinois",300k-500k,21,5,23.81
-55,"Christian County, Illinois",500k-750k,2,0,0.0
-56,"Christian County, Illinois",<150k,399,100,25.06
-57,"Clark County, Illinois",150k-300k,44,9,20.45
-58,"Clark County, Illinois",300k-500k,7,1,14.29
-59,"Clark County, Illinois",500k-750k,2,0,0.0
-60,"Clark County, Illinois",<150k,156,61,39.1
-61,"Clay County, Illinois",150k-300k,26,4,15.38
-62,"Clay County, Illinois",300k-500k,5,2,40.0
-63,"Clay County, Illinois",500k-750k,2,0,0.0
-64,"Clay County, Illinois",<150k,126,37,29.37
-65,"Clinton County, Illinois",150k-300k,265,24,9.06
-66,"Clinton County, Illinois",1M-1.5M,3,0,0.0
-67,"Clinton County, Illinois",300k-500k,68,6,8.82
-68,"Clinton County, Illinois",500k-750k,17,2,11.76
-69,"Clinton County, Illinois",<150k,440,97,22.05
-70,"Coles County, Illinois",150k-300k,132,21,15.91
-71,"Coles County, Illinois",1M-1.5M,1,0,0.0
-72,"Coles County, Illinois",2M+,1,0,0.0
-73,"Coles County, Illinois",300k-500k,26,2,7.69
-74,"Coles County, Illinois",500k-750k,3,0,0.0
-75,"Coles County, Illinois",<150k,541,132,24.4
-76,"Cook County, Illinois",1.5M-2M,473,54,11.42
-77,"Cook County, Illinois",150k-300k,31759,7106,22.37
-78,"Cook County, Illinois",1M-1.5M,1438,156,10.85
-79,"Cook County, Illinois",2M+,608,88,14.47
-80,"Cook County, Illinois",300k-500k,19932,2905,14.57
-81,"Cook County, Illinois",500k-750k,7146,773,10.82
-82,"Cook County, Illinois",750k-1M,2124,181,8.52
-83,"Cook County, Illinois",<150k,33943,15329,45.16
-84,"Crawford County, Illinois",150k-300k,36,2,5.56
-85,"Crawford County, Illinois",300k-500k,3,0,0.0
-86,"Crawford County, Illinois",500k-750k,2,0,0.0
-87,"Crawford County, Illinois",<150k,188,63,33.51
-88,"Cumberland County, Illinois",150k-300k,24,5,20.83
-89,"Cumberland County, Illinois",300k-500k,3,1,33.33
-90,"Cumberland County, Illinois",500k-750k,3,0,0.0
-91,"Cumberland County, Illinois",<150k,71,23,32.39
-92,"De Witt County, Illinois",150k-300k,71,10,14.08
-93,"De Witt County, Illinois",300k-500k,14,2,14.29
-94,"De Witt County, Illinois",500k-750k,4,0,0.0
-95,"De Witt County, Illinois",<150k,165,33,20.0
-96,"DeKalb County, Illinois",1.5M-2M,1,0,0.0
-97,"DeKalb County, Illinois",150k-300k,1016,143,14.07
-98,"DeKalb County, Illinois",1M-1.5M,1,0,0.0
-99,"DeKalb County, Illinois",2M+,1,0,0.0
-100,"DeKalb County, Illinois",300k-500k,298,39,13.09
-101,"DeKalb County, Illinois",500k-750k,22,3,13.64
-102,"DeKalb County, Illinois",750k-1M,1,0,0.0
-103,"DeKalb County, Illinois",<150k,1009,297,29.44
-104,"Douglas County, Illinois",1.5M-2M,1,0,0.0
-105,"Douglas County, Illinois",150k-300k,82,12,14.63
-106,"Douglas County, Illinois",2M+,2,1,50.0
-107,"Douglas County, Illinois",300k-500k,13,2,15.38
-108,"Douglas County, Illinois",500k-750k,2,0,0.0
-109,"Douglas County, Illinois",<150k,222,38,17.12
-110,"DuPage County, Illinois",1.5M-2M,82,13,15.85
-111,"DuPage County, Illinois",150k-300k,5721,1090,19.05
-112,"DuPage County, Illinois",1M-1.5M,360,38,10.56
-113,"DuPage County, Illinois",2M+,78,8,10.26
-114,"DuPage County, Illinois",300k-500k,5079,638,12.56
-115,"DuPage County, Illinois",500k-750k,1649,179,10.86
-116,"DuPage County, Illinois",750k-1M,459,33,7.19
-117,"DuPage County, Illinois",<150k,6697,2580,38.52
-118,"Edgar County, Illinois",1.5M-2M,1,0,0.0
-119,"Edgar County, Illinois",150k-300k,47,7,14.89
-120,"Edgar County, Illinois",300k-500k,10,2,20.0
-121,"Edgar County, Illinois",500k-750k,3,2,66.67
-122,"Edgar County, Illinois",750k-1M,1,0,0.0
-123,"Edgar County, Illinois",<150k,279,72,25.81
-124,"Edwards County, Illinois",150k-300k,5,2,40.0
-125,"Edwards County, Illinois",<150k,44,20,45.45
-126,"Effingham County, Illinois",150k-300k,154,27,17.53
-127,"Effingham County, Illinois",1M-1.5M,1,1,100.0
-128,"Effingham County, Illinois",300k-500k,29,4,13.79
-129,"Effingham County, Illinois",500k-750k,10,1,10.0
-130,"Effingham County, Illinois",750k-1M,3,1,33.33
-131,"Effingham County, Illinois",<150k,296,105,35.47
-132,"Fayette County, Illinois",150k-300k,58,11,18.97
-133,"Fayette County, Illinois",2M+,1,0,0.0
-134,"Fayette County, Illinois",300k-500k,13,1,7.69
-135,"Fayette County, Illinois",500k-750k,1,0,0.0
-136,"Fayette County, Illinois",750k-1M,1,0,0.0
-137,"Fayette County, Illinois",<150k,251,82,32.67
-138,"Ford County, Illinois",150k-300k,72,8,11.11
-139,"Ford County, Illinois",300k-500k,4,3,75.0
-140,"Ford County, Illinois",500k-750k,2,1,50.0
-141,"Ford County, Illinois",<150k,227,61,26.87
-142,"Franklin County, Illinois",150k-300k,118,29,24.58
-143,"Franklin County, Illinois",1M-1.5M,1,0,0.0
-144,"Franklin County, Illinois",300k-500k,14,3,21.43
-145,"Franklin County, Illinois",500k-750k,3,0,0.0
-146,"Franklin County, Illinois",750k-1M,1,0,0.0
-147,"Franklin County, Illinois",<150k,418,152,36.36
-148,"Fulton County, Illinois",150k-300k,108,9,8.33
-149,"Fulton County, Illinois",1M-1.5M,2,0,0.0
-150,"Fulton County, Illinois",300k-500k,14,1,7.14
-151,"Fulton County, Illinois",<150k,534,117,21.91
-152,"Gallatin County, Illinois",150k-300k,14,7,50.0
-153,"Gallatin County, Illinois",<150k,55,19,34.55
-154,"Greene County, Illinois",150k-300k,30,3,10.0
-155,"Greene County, Illinois",300k-500k,4,0,0.0
-156,"Greene County, Illinois",<150k,157,43,27.39
-157,"Grundy County, Illinois",1.5M-2M,1,0,0.0
-158,"Grundy County, Illinois",150k-300k,551,73,13.25
-159,"Grundy County, Illinois",2M+,1,0,0.0
-160,"Grundy County, Illinois",300k-500k,206,14,6.8
-161,"Grundy County, Illinois",500k-750k,16,3,18.75
-162,"Grundy County, Illinois",750k-1M,1,0,0.0
-163,"Grundy County, Illinois",<150k,570,182,31.93
-164,"Hamilton County, Illinois",150k-300k,24,3,12.5
-165,"Hamilton County, Illinois",300k-500k,8,0,0.0
-166,"Hamilton County, Illinois",500k-750k,1,0,0.0
-167,"Hamilton County, Illinois",<150k,76,28,36.84
-168,"Hancock County, Illinois",150k-300k,39,11,28.21
-169,"Hancock County, Illinois",300k-500k,12,0,0.0
-170,"Hancock County, Illinois",<150k,203,47,23.15
-171,"Hardin County, Illinois",150k-300k,11,2,18.18
-172,"Hardin County, Illinois",300k-500k,1,0,0.0
-173,"Hardin County, Illinois",<150k,32,13,40.62
-174,"Henderson County, Illinois",150k-300k,9,2,22.22
-175,"Henderson County, Illinois",300k-500k,1,1,100.0
-176,"Henderson County, Illinois",<150k,45,15,33.33
-177,"Henry County, Illinois",150k-300k,242,30,12.4
-178,"Henry County, Illinois",1M-1.5M,1,0,0.0
-179,"Henry County, Illinois",300k-500k,35,2,5.71
-180,"Henry County, Illinois",500k-750k,8,0,0.0
-181,"Henry County, Illinois",750k-1M,1,0,0.0
-182,"Henry County, Illinois",<150k,676,143,21.15
-183,"Iroquois County, Illinois",1.5M-2M,1,0,0.0
-184,"Iroquois County, Illinois",150k-300k,107,18,16.82
-185,"Iroquois County, Illinois",300k-500k,18,8,44.44
-186,"Iroquois County, Illinois",500k-750k,2,0,0.0
-187,"Iroquois County, Illinois",<150k,304,88,28.95
-188,"Jackson County, Illinois",150k-300k,155,35,22.58
-189,"Jackson County, Illinois",1M-1.5M,1,0,0.0
-190,"Jackson County, Illinois",2M+,3,0,0.0
-191,"Jackson County, Illinois",300k-500k,42,4,9.52
-192,"Jackson County, Illinois",500k-750k,8,1,12.5
-193,"Jackson County, Illinois",750k-1M,6,2,33.33
-194,"Jackson County, Illinois",<150k,442,157,35.52
-195,"Jasper County, Illinois",150k-300k,25,6,24.0
-196,"Jasper County, Illinois",300k-500k,5,0,0.0
-197,"Jasper County, Illinois",500k-750k,2,0,0.0
-198,"Jasper County, Illinois",<150k,102,33,32.35
-199,"Jefferson County, Illinois",150k-300k,144,29,20.14
-200,"Jefferson County, Illinois",2M+,1,0,0.0
-201,"Jefferson County, Illinois",300k-500k,29,3,10.34
-202,"Jefferson County, Illinois",500k-750k,5,2,40.0
-203,"Jefferson County, Illinois",<150k,447,159,35.57
-204,"Jersey County, Illinois",150k-300k,151,16,10.6
-205,"Jersey County, Illinois",2M+,1,0,0.0
-206,"Jersey County, Illinois",300k-500k,34,3,8.82
-207,"Jersey County, Illinois",500k-750k,9,1,11.11
-208,"Jersey County, Illinois",<150k,330,64,19.39
-209,"Jo Daviess County, Illinois",150k-300k,136,23,16.91
-210,"Jo Daviess County, Illinois",1M-1.5M,1,1,100.0
-211,"Jo Daviess County, Illinois",300k-500k,62,7,11.29
-212,"Jo Daviess County, Illinois",500k-750k,12,3,25.0
-213,"Jo Daviess County, Illinois",<150k,250,71,28.4
-214,"Johnson County, Illinois",150k-300k,82,26,31.71
-215,"Johnson County, Illinois",300k-500k,17,2,11.76
-216,"Johnson County, Illinois",500k-750k,4,0,0.0
-217,"Johnson County, Illinois",750k-1M,1,0,0.0
-218,"Johnson County, Illinois",<150k,109,37,33.94
-219,"Kane County, Illinois",1.5M-2M,11,4,36.36
-220,"Kane County, Illinois",150k-300k,4499,773,17.18
-221,"Kane County, Illinois",1M-1.5M,44,10,22.73
-222,"Kane County, Illinois",2M+,21,3,14.29
-223,"Kane County, Illinois",300k-500k,3192,369,11.56
-224,"Kane County, Illinois",500k-750k,730,90,12.33
-225,"Kane County, Illinois",750k-1M,90,13,14.44
-226,"Kane County, Illinois",<150k,4612,1696,36.77
-227,"Kankakee County, Illinois",1.5M-2M,3,1,33.33
-228,"Kankakee County, Illinois",150k-300k,850,116,13.65
-229,"Kankakee County, Illinois",1M-1.5M,4,0,0.0
-230,"Kankakee County, Illinois",2M+,5,3,60.0
-231,"Kankakee County, Illinois",300k-500k,217,25,11.52
-232,"Kankakee County, Illinois",500k-750k,13,2,15.38
-233,"Kankakee County, Illinois",750k-1M,4,0,0.0
-234,"Kankakee County, Illinois",<150k,1404,487,34.69
-235,"Kendall County, Illinois",150k-300k,1334,245,18.37
-236,"Kendall County, Illinois",1M-1.5M,6,2,33.33
-237,"Kendall County, Illinois",2M+,5,1,20.0
-238,"Kendall County, Illinois",300k-500k,1316,155,11.78
-239,"Kendall County, Illinois",500k-750k,189,27,14.29
-240,"Kendall County, Illinois",750k-1M,12,2,16.67
-241,"Kendall County, Illinois",<150k,1564,584,37.34
-242,"Knox County, Illinois",150k-300k,127,13,10.24
-243,"Knox County, Illinois",2M+,1,0,0.0
-244,"Knox County, Illinois",300k-500k,22,0,0.0
-245,"Knox County, Illinois",500k-750k,3,0,0.0
-246,"Knox County, Illinois",750k-1M,1,0,0.0
-247,"Knox County, Illinois",<150k,868,221,25.46
-248,"LaSalle County, Illinois",150k-300k,594,73,12.29
-249,"LaSalle County, Illinois",1M-1.5M,4,0,0.0
-250,"LaSalle County, Illinois",2M+,1,0,0.0
-251,"LaSalle County, Illinois",300k-500k,120,5,4.17
-252,"LaSalle County, Illinois",500k-750k,21,1,4.76
-253,"LaSalle County, Illinois",750k-1M,2,0,0.0
-254,"LaSalle County, Illinois",<150k,1312,322,24.54
-255,"Lake County, Illinois",1.5M-2M,39,5,12.82
-256,"Lake County, Illinois",150k-300k,5295,1005,18.98
-257,"Lake County, Illinois",1M-1.5M,195,23,11.79
-258,"Lake County, Illinois",2M+,44,8,18.18
-259,"Lake County, Illinois",300k-500k,3320,391,11.78
-260,"Lake County, Illinois",500k-750k,1305,114,8.74
-261,"Lake County, Illinois",750k-1M,395,44,11.14
-262,"Lake County, Illinois",<150k,5803,2200,37.91
-263,"Lawrence County, Illinois",150k-300k,33,7,21.21
-264,"Lawrence County, Illinois",500k-750k,1,0,0.0
-265,"Lawrence County, Illinois",<150k,177,64,36.16
-266,"Lee County, Illinois",150k-300k,143,17,11.89
-267,"Lee County, Illinois",300k-500k,23,3,13.04
-268,"Lee County, Illinois",500k-750k,5,0,0.0
-269,"Lee County, Illinois",<150k,379,102,26.91
-270,"Livingston County, Illinois",150k-300k,153,19,12.42
-271,"Livingston County, Illinois",300k-500k,26,2,7.69
-272,"Livingston County, Illinois",500k-750k,2,0,0.0
-273,"Livingston County, Illinois",750k-1M,1,0,0.0
-274,"Livingston County, Illinois",<150k,557,115,20.65
-275,"Logan County, Illinois",150k-300k,114,11,9.65
-276,"Logan County, Illinois",1M-1.5M,1,1,100.0
-277,"Logan County, Illinois",300k-500k,15,1,6.67
-278,"Logan County, Illinois",500k-750k,2,0,0.0
-279,"Logan County, Illinois",750k-1M,1,0,0.0
-280,"Logan County, Illinois",<150k,510,106,20.78
-281,"Macon County, Illinois",1.5M-2M,3,1,33.33
-282,"Macon County, Illinois",150k-300k,427,49,11.48
-283,"Macon County, Illinois",1M-1.5M,1,1,100.0
-284,"Macon County, Illinois",2M+,1,0,0.0
-285,"Macon County, Illinois",300k-500k,73,8,10.96
-286,"Macon County, Illinois",500k-750k,20,3,15.0
-287,"Macon County, Illinois",750k-1M,6,0,0.0
-288,"Macon County, Illinois",<150k,1417,382,26.96
-289,"Macoupin County, Illinois",150k-300k,211,23,10.9
-290,"Macoupin County, Illinois",300k-500k,41,7,17.07
-291,"Macoupin County, Illinois",500k-750k,5,0,0.0
-292,"Macoupin County, Illinois",<150k,769,180,23.41
-293,"Madison County, Illinois",1.5M-2M,2,0,0.0
-294,"Madison County, Illinois",150k-300k,1969,207,10.51
-295,"Madison County, Illinois",1M-1.5M,9,2,22.22
-296,"Madison County, Illinois",2M+,8,0,0.0
-297,"Madison County, Illinois",300k-500k,659,52,7.89
-298,"Madison County, Illinois",500k-750k,138,12,8.7
-299,"Madison County, Illinois",750k-1M,25,2,8.0
-300,"Madison County, Illinois",<150k,4657,1238,26.58
-301,"Marion County, Illinois",150k-300k,142,27,19.01
-302,"Marion County, Illinois",2M+,2,0,0.0
-303,"Marion County, Illinois",300k-500k,17,6,35.29
-304,"Marion County, Illinois",500k-750k,1,0,0.0
-305,"Marion County, Illinois",<150k,510,167,32.75
-306,"Marshall County, Illinois",150k-300k,64,4,6.25
-307,"Marshall County, Illinois",300k-500k,11,3,27.27
-308,"Marshall County, Illinois",500k-750k,6,0,0.0
-309,"Marshall County, Illinois",750k-1M,1,0,0.0
-310,"Marshall County, Illinois",<150k,210,51,24.29
-311,"Mason County, Illinois",150k-300k,32,4,12.5
-312,"Mason County, Illinois",300k-500k,5,0,0.0
-313,"Mason County, Illinois",500k-750k,2,1,50.0
-314,"Mason County, Illinois",<150k,218,55,25.23
-315,"Massac County, Illinois",150k-300k,39,10,25.64
-316,"Massac County, Illinois",300k-500k,11,3,27.27
-317,"Massac County, Illinois",<150k,120,55,45.83
-318,"McDonough County, Illinois",150k-300k,67,6,8.96
-319,"McDonough County, Illinois",300k-500k,10,1,10.0
-320,"McDonough County, Illinois",500k-750k,2,0,0.0
-321,"McDonough County, Illinois",<150k,276,58,21.01
-322,"McHenry County, Illinois",1.5M-2M,4,1,25.0
-323,"McHenry County, Illinois",150k-300k,3233,460,14.23
-324,"McHenry County, Illinois",1M-1.5M,20,4,20.0
-325,"McHenry County, Illinois",2M+,10,2,20.0
-326,"McHenry County, Illinois",300k-500k,2114,228,10.79
-327,"McHenry County, Illinois",500k-750k,340,32,9.41
-328,"McHenry County, Illinois",750k-1M,19,3,15.79
-329,"McHenry County, Illinois",<150k,3811,1321,34.66
-330,"McLean County, Illinois",1.5M-2M,1,0,0.0
-331,"McLean County, Illinois",150k-300k,1405,117,8.33
-332,"McLean County, Illinois",1M-1.5M,3,0,0.0
-333,"McLean County, Illinois",2M+,5,0,0.0
-334,"McLean County, Illinois",300k-500k,482,40,8.3
-335,"McLean County, Illinois",500k-750k,71,7,9.86
-336,"McLean County, Illinois",750k-1M,7,0,0.0
-337,"McLean County, Illinois",<150k,1797,434,24.15
-338,"Menard County, Illinois",1.5M-2M,1,0,0.0
-339,"Menard County, Illinois",150k-300k,66,4,6.06
-340,"Menard County, Illinois",300k-500k,19,0,0.0
-341,"Menard County, Illinois",500k-750k,2,0,0.0
-342,"Menard County, Illinois",<150k,161,37,22.98
-343,"Mercer County, Illinois",150k-300k,70,8,11.43
-344,"Mercer County, Illinois",300k-500k,12,0,0.0
-345,"Mercer County, Illinois",500k-750k,1,0,0.0
-346,"Mercer County, Illinois",<150k,253,50,19.76
-347,"Monroe County, Illinois",150k-300k,287,35,12.2
-348,"Monroe County, Illinois",1M-1.5M,1,0,0.0
-349,"Monroe County, Illinois",300k-500k,171,12,7.02
-350,"Monroe County, Illinois",500k-750k,44,7,15.91
-351,"Monroe County, Illinois",750k-1M,6,0,0.0
-352,"Monroe County, Illinois",<150k,423,130,30.73
-353,"Montgomery County, Illinois",150k-300k,74,7,9.46
-354,"Montgomery County, Illinois",300k-500k,14,1,7.14
-355,"Montgomery County, Illinois",500k-750k,3,1,33.33
-356,"Montgomery County, Illinois",<150k,293,80,27.3
-357,"Morgan County, Illinois",150k-300k,91,12,13.19
-358,"Morgan County, Illinois",2M+,1,1,100.0
-359,"Morgan County, Illinois",300k-500k,18,2,11.11
-360,"Morgan County, Illinois",500k-750k,1,0,0.0
-361,"Morgan County, Illinois",<150k,380,100,26.32
-362,"Moultrie County, Illinois",150k-300k,44,6,13.64
-363,"Moultrie County, Illinois",300k-500k,9,1,11.11
-364,"Moultrie County, Illinois",500k-750k,1,0,0.0
-365,"Moultrie County, Illinois",<150k,186,59,31.72
-366,"Ogle County, Illinois",150k-300k,345,35,10.14
-367,"Ogle County, Illinois",300k-500k,85,8,9.41
-368,"Ogle County, Illinois",500k-750k,7,2,28.57
-369,"Ogle County, Illinois",750k-1M,1,0,0.0
-370,"Ogle County, Illinois",<150k,603,156,25.87
-371,"Peoria County, Illinois",150k-300k,1057,128,12.11
-372,"Peoria County, Illinois",1M-1.5M,7,0,0.0
-373,"Peoria County, Illinois",2M+,4,0,0.0
-374,"Peoria County, Illinois",300k-500k,288,26,9.03
-375,"Peoria County, Illinois",500k-750k,56,5,8.93
-376,"Peoria County, Illinois",750k-1M,12,0,0.0
-377,"Peoria County, Illinois",<150k,2698,646,23.94
-378,"Perry County, Illinois",150k-300k,55,12,21.82
-379,"Perry County, Illinois",300k-500k,5,2,40.0
-380,"Perry County, Illinois",500k-750k,1,0,0.0
-381,"Perry County, Illinois",750k-1M,1,0,0.0
-382,"Perry County, Illinois",<150k,177,63,35.59
-383,"Piatt County, Illinois",150k-300k,131,19,14.5
-384,"Piatt County, Illinois",1M-1.5M,2,0,0.0
-385,"Piatt County, Illinois",300k-500k,42,1,2.38
-386,"Piatt County, Illinois",500k-750k,8,0,0.0
-387,"Piatt County, Illinois",<150k,226,40,17.7
-388,"Pike County, Illinois",150k-300k,28,4,14.29
-389,"Pike County, Illinois",300k-500k,4,1,25.0
-390,"Pike County, Illinois",<150k,112,22,19.64
-391,"Pope County, Illinois",150k-300k,20,4,20.0
-392,"Pope County, Illinois",300k-500k,1,0,0.0
-393,"Pope County, Illinois",<150k,27,8,29.63
-394,"Pulaski County, Illinois",150k-300k,13,3,23.08
-395,"Pulaski County, Illinois",<150k,38,26,68.42
-396,"Putnam County, Illinois",150k-300k,29,4,13.79
-397,"Putnam County, Illinois",300k-500k,10,3,30.0
-398,"Putnam County, Illinois",750k-1M,1,1,100.0
-399,"Putnam County, Illinois",<150k,59,16,27.12
-400,"Randolph County, Illinois",150k-300k,94,9,9.57
-401,"Randolph County, Illinois",300k-500k,18,1,5.56
-402,"Randolph County, Illinois",500k-750k,1,0,0.0
-403,"Randolph County, Illinois",<150k,340,76,22.35
-404,"Richland County, Illinois",1.5M-2M,1,1,100.0
-405,"Richland County, Illinois",150k-300k,39,14,35.9
-406,"Richland County, Illinois",1M-1.5M,1,0,0.0
-407,"Richland County, Illinois",300k-500k,7,1,14.29
-408,"Richland County, Illinois",500k-750k,1,0,0.0
-409,"Richland County, Illinois",<150k,92,42,45.65
-410,"Rock Island County, Illinois",150k-300k,727,67,9.22
-411,"Rock Island County, Illinois",1M-1.5M,1,0,0.0
-412,"Rock Island County, Illinois",2M+,6,0,0.0
-413,"Rock Island County, Illinois",300k-500k,125,12,9.6
-414,"Rock Island County, Illinois",500k-750k,19,4,21.05
-415,"Rock Island County, Illinois",750k-1M,6,0,0.0
-416,"Rock Island County, Illinois",<150k,2365,577,24.4
-417,"Saline County, Illinois",150k-300k,100,33,33.0
-418,"Saline County, Illinois",300k-500k,13,1,7.69
-419,"Saline County, Illinois",500k-750k,1,0,0.0
-420,"Saline County, Illinois",<150k,264,74,28.03
-421,"Sangamon County, Illinois",150k-300k,1302,109,8.37
-422,"Sangamon County, Illinois",1M-1.5M,4,0,0.0
-423,"Sangamon County, Illinois",2M+,4,1,25.0
-424,"Sangamon County, Illinois",300k-500k,418,27,6.46
-425,"Sangamon County, Illinois",500k-750k,73,7,9.59
-426,"Sangamon County, Illinois",750k-1M,17,0,0.0
-427,"Sangamon County, Illinois",<150k,2874,646,22.48
-428,"Schuyler County, Illinois",150k-300k,17,2,11.76
-429,"Schuyler County, Illinois",300k-500k,2,0,0.0
-430,"Schuyler County, Illinois",<150k,72,13,18.06
-431,"Scott County, Illinois",150k-300k,6,0,0.0
-432,"Scott County, Illinois",300k-500k,3,1,33.33
-433,"Scott County, Illinois",<150k,38,9,23.68
-434,"Shelby County, Illinois",150k-300k,61,8,13.11
-435,"Shelby County, Illinois",300k-500k,12,3,25.0
-436,"Shelby County, Illinois",500k-750k,1,0,0.0
-437,"Shelby County, Illinois",750k-1M,1,0,0.0
-438,"Shelby County, Illinois",<150k,166,50,30.12
-439,"St. Clair County, Illinois",1.5M-2M,2,0,0.0
-440,"St. Clair County, Illinois",150k-300k,2033,273,13.43
-441,"St. Clair County, Illinois",1M-1.5M,6,1,16.67
-442,"St. Clair County, Illinois",2M+,6,0,0.0
-443,"St. Clair County, Illinois",300k-500k,1001,114,11.39
-444,"St. Clair County, Illinois",500k-750k,168,15,8.93
-445,"St. Clair County, Illinois",750k-1M,19,0,0.0
-446,"St. Clair County, Illinois",<150k,4013,1425,35.51
-447,"Stark County, Illinois",150k-300k,16,1,6.25
-448,"Stark County, Illinois",300k-500k,2,0,0.0
-449,"Stark County, Illinois",500k-750k,1,0,0.0
-450,"Stark County, Illinois",<150k,76,11,14.47
-451,"Stephenson County, Illinois",150k-300k,152,17,11.18
-452,"Stephenson County, Illinois",300k-500k,18,0,0.0
-453,"Stephenson County, Illinois",500k-750k,7,1,14.29
-454,"Stephenson County, Illinois",750k-1M,1,0,0.0
-455,"Stephenson County, Illinois",<150k,557,151,27.11
-456,"Tazewell County, Illinois",150k-300k,875,74,8.46
-457,"Tazewell County, Illinois",1M-1.5M,2,0,0.0
-458,"Tazewell County, Illinois",2M+,1,1,100.0
-459,"Tazewell County, Illinois",300k-500k,197,18,9.14
-460,"Tazewell County, Illinois",500k-750k,24,1,4.17
-461,"Tazewell County, Illinois",750k-1M,9,0,0.0
-462,"Tazewell County, Illinois",<150k,2186,431,19.72
-463,"Union County, Illinois",150k-300k,42,14,33.33
-464,"Union County, Illinois",300k-500k,10,3,30.0
-465,"Union County, Illinois",500k-750k,1,0,0.0
-466,"Union County, Illinois",<150k,129,34,26.36
-467,"Vermilion County, Illinois",150k-300k,232,35,15.09
-468,"Vermilion County, Illinois",1M-1.5M,1,0,0.0
-469,"Vermilion County, Illinois",2M+,3,2,66.67
-470,"Vermilion County, Illinois",300k-500k,25,1,4.0
-471,"Vermilion County, Illinois",500k-750k,5,3,60.0
-472,"Vermilion County, Illinois",750k-1M,1,0,0.0
-473,"Vermilion County, Illinois",<150k,939,236,25.13
-474,"Wabash County, Illinois",150k-300k,30,9,30.0
-475,"Wabash County, Illinois",300k-500k,1,0,0.0
-476,"Wabash County, Illinois",<150k,86,36,41.86
-477,"Warren County, Illinois",150k-300k,40,3,7.5
-478,"Warren County, Illinois",2M+,1,1,100.0
-479,"Warren County, Illinois",300k-500k,6,1,16.67
-480,"Warren County, Illinois",750k-1M,1,0,0.0
-481,"Warren County, Illinois",<150k,163,42,25.77
-482,"Washington County, Illinois",150k-300k,52,7,13.46
-483,"Washington County, Illinois",300k-500k,22,2,9.09
-484,"Washington County, Illinois",500k-750k,3,0,0.0
-485,"Washington County, Illinois",<150k,176,58,32.95
-486,"Wayne County, Illinois",150k-300k,31,9,29.03
-487,"Wayne County, Illinois",<150k,132,62,46.97
-488,"White County, Illinois",150k-300k,48,14,29.17
-489,"White County, Illinois",1M-1.5M,1,1,100.0
-490,"White County, Illinois",300k-500k,2,1,50.0
-491,"White County, Illinois",500k-750k,2,0,0.0
-492,"White County, Illinois",750k-1M,1,1,100.0
-493,"White County, Illinois",<150k,150,48,32.0
-494,"Whiteside County, Illinois",150k-300k,173,27,15.61
-495,"Whiteside County, Illinois",1M-1.5M,1,0,0.0
-496,"Whiteside County, Illinois",300k-500k,29,5,17.24
-497,"Whiteside County, Illinois",500k-750k,2,1,50.0
-498,"Whiteside County, Illinois",<150k,652,149,22.85
-499,"Will County, Illinois",1.5M-2M,11,4,36.36
-500,"Will County, Illinois",150k-300k,6315,1218,19.29
-501,"Will County, Illinois",1M-1.5M,57,9,15.79
-502,"Will County, Illinois",2M+,8,1,12.5
-503,"Will County, Illinois",300k-500k,4159,549,13.2
-504,"Will County, Illinois",500k-750k,1268,154,12.15
-505,"Will County, Illinois",750k-1M,179,20,11.17
-506,"Will County, Illinois",<150k,7023,2728,38.84
-507,"Williamson County, Illinois",1.5M-2M,1,0,0.0
-508,"Williamson County, Illinois",150k-300k,447,79,17.67
-509,"Williamson County, Illinois",1M-1.5M,1,0,0.0
-510,"Williamson County, Illinois",300k-500k,125,17,13.6
-511,"Williamson County, Illinois",500k-750k,23,1,4.35
-512,"Williamson County, Illinois",750k-1M,4,0,0.0
-513,"Williamson County, Illinois",<150k,844,232,27.49
-514,"Winnebago County, Illinois",1.5M-2M,1,0,0.0
-515,"Winnebago County, Illinois",150k-300k,2113,269,12.73
-516,"Winnebago County, Illinois",1M-1.5M,8,0,0.0
-517,"Winnebago County, Illinois",2M+,12,2,16.67
-518,"Winnebago County, Illinois",300k-500k,313,38,12.14
-519,"Winnebago County, Illinois",500k-750k,43,7,16.28
-520,"Winnebago County, Illinois",750k-1M,4,1,25.0
-521,"Winnebago County, Illinois",<150k,4611,1298,28.15
-522,"Woodford County, Illinois",150k-300k,254,18,7.09
-523,"Woodford County, Illinois",1M-1.5M,1,0,0.0
-524,"Woodford County, Illinois",300k-500k,69,4,5.8
-525,"Woodford County, Illinois",500k-750k,11,0,0.0
-526,"Woodford County, Illinois",750k-1M,4,0,0.0
-527,"Woodford County, Illinois",<150k,492,94,19.11
+0,Adams County,150k-300k,251,28,11.16
+1,Adams County,1M-1.5M,2,1,50.0
+2,Adams County,2M+,1,0,0.0
+3,Adams County,300k-500k,53,7,13.21
+4,Adams County,500k-750k,10,1,10.0
+5,Adams County,<150k,548,112,20.44
+6,Alexander County,150k-300k,11,6,54.55
+7,Alexander County,<150k,53,28,52.83
+8,Bond County,1.5M-2M,1,1,100.0
+9,Bond County,150k-300k,94,18,19.15
+10,Bond County,2M+,1,0,0.0
+11,Bond County,300k-500k,28,5,17.86
+12,Bond County,500k-750k,6,0,0.0
+13,Bond County,<150k,214,63,29.44
+14,Boone County,1.5M-2M,2,1,50.0
+15,Boone County,150k-300k,477,78,16.35
+16,Boone County,1M-1.5M,1,0,0.0
+17,Boone County,300k-500k,145,14,9.66
+18,Boone County,500k-750k,28,3,10.71
+19,Boone County,750k-1M,3,0,0.0
+20,Boone County,<150k,678,240,35.4
+21,Brown County,150k-300k,4,1,25.0
+22,Brown County,300k-500k,1,0,0.0
+23,Brown County,750k-1M,1,1,100.0
+24,Brown County,<150k,19,3,15.79
+25,Bureau County,150k-300k,136,24,17.65
+26,Bureau County,1M-1.5M,1,0,0.0
+27,Bureau County,2M+,1,0,0.0
+28,Bureau County,300k-500k,17,3,17.65
+29,Bureau County,500k-750k,5,0,0.0
+30,Bureau County,<150k,431,80,18.56
+31,Calhoun County,150k-300k,18,5,27.78
+32,Calhoun County,1M-1.5M,1,0,0.0
+33,Calhoun County,300k-500k,2,0,0.0
+34,Calhoun County,500k-750k,1,0,0.0
+35,Calhoun County,<150k,57,6,10.53
+36,Carroll County,150k-300k,50,6,12.0
+37,Carroll County,300k-500k,12,1,8.33
+38,Carroll County,500k-750k,6,1,16.67
+39,Carroll County,750k-1M,4,0,0.0
+40,Carroll County,<150k,146,45,30.82
+41,Cass County,150k-300k,27,3,11.11
+42,Cass County,300k-500k,1,0,0.0
+43,Cass County,<150k,153,25,16.34
+44,Champaign County,1.5M-2M,4,0,0.0
+45,Champaign County,150k-300k,1188,113,9.51
+46,Champaign County,1M-1.5M,9,1,11.11
+47,Champaign County,2M+,21,1,4.76
+48,Champaign County,300k-500k,433,44,10.16
+49,Champaign County,500k-750k,82,5,6.1
+50,Champaign County,750k-1M,21,1,4.76
+51,Champaign County,<150k,1745,416,23.84
+52,Christian County,150k-300k,108,11,10.19
+53,Christian County,2M+,1,0,0.0
+54,Christian County,300k-500k,21,5,23.81
+55,Christian County,500k-750k,2,0,0.0
+56,Christian County,<150k,399,100,25.06
+57,Clark County,150k-300k,44,9,20.45
+58,Clark County,300k-500k,7,1,14.29
+59,Clark County,500k-750k,2,0,0.0
+60,Clark County,<150k,156,61,39.1
+61,Clay County,150k-300k,26,4,15.38
+62,Clay County,300k-500k,5,2,40.0
+63,Clay County,500k-750k,2,0,0.0
+64,Clay County,<150k,126,37,29.37
+65,Clinton County,150k-300k,265,24,9.06
+66,Clinton County,1M-1.5M,3,0,0.0
+67,Clinton County,300k-500k,68,6,8.82
+68,Clinton County,500k-750k,17,2,11.76
+69,Clinton County,<150k,440,97,22.05
+70,Coles County,150k-300k,132,21,15.91
+71,Coles County,1M-1.5M,1,0,0.0
+72,Coles County,2M+,1,0,0.0
+73,Coles County,300k-500k,26,2,7.69
+74,Coles County,500k-750k,3,0,0.0
+75,Coles County,<150k,541,132,24.4
+76,Cook County,1.5M-2M,473,54,11.42
+77,Cook County,150k-300k,31759,7106,22.37
+78,Cook County,1M-1.5M,1438,156,10.85
+79,Cook County,2M+,608,88,14.47
+80,Cook County,300k-500k,19932,2905,14.57
+81,Cook County,500k-750k,7146,773,10.82
+82,Cook County,750k-1M,2124,181,8.52
+83,Cook County,<150k,33943,15329,45.16
+84,Crawford County,150k-300k,36,2,5.56
+85,Crawford County,300k-500k,3,0,0.0
+86,Crawford County,500k-750k,2,0,0.0
+87,Crawford County,<150k,188,63,33.51
+88,Cumberland County,150k-300k,24,5,20.83
+89,Cumberland County,300k-500k,3,1,33.33
+90,Cumberland County,500k-750k,3,0,0.0
+91,Cumberland County,<150k,71,23,32.39
+92,De Witt County,150k-300k,71,10,14.08
+93,De Witt County,300k-500k,14,2,14.29
+94,De Witt County,500k-750k,4,0,0.0
+95,De Witt County,<150k,165,33,20.0
+96,DeKalb County,1.5M-2M,1,0,0.0
+97,DeKalb County,150k-300k,1016,143,14.07
+98,DeKalb County,1M-1.5M,1,0,0.0
+99,DeKalb County,2M+,1,0,0.0
+100,DeKalb County,300k-500k,298,39,13.09
+101,DeKalb County,500k-750k,22,3,13.64
+102,DeKalb County,750k-1M,1,0,0.0
+103,DeKalb County,<150k,1009,297,29.44
+104,Douglas County,1.5M-2M,1,0,0.0
+105,Douglas County,150k-300k,82,12,14.63
+106,Douglas County,2M+,2,1,50.0
+107,Douglas County,300k-500k,13,2,15.38
+108,Douglas County,500k-750k,2,0,0.0
+109,Douglas County,<150k,222,38,17.12
+110,DuPage County,1.5M-2M,82,13,15.85
+111,DuPage County,150k-300k,5721,1090,19.05
+112,DuPage County,1M-1.5M,360,38,10.56
+113,DuPage County,2M+,78,8,10.26
+114,DuPage County,300k-500k,5079,638,12.56
+115,DuPage County,500k-750k,1649,179,10.86
+116,DuPage County,750k-1M,459,33,7.19
+117,DuPage County,<150k,6697,2580,38.52
+118,Edgar County,1.5M-2M,1,0,0.0
+119,Edgar County,150k-300k,47,7,14.89
+120,Edgar County,300k-500k,10,2,20.0
+121,Edgar County,500k-750k,3,2,66.67
+122,Edgar County,750k-1M,1,0,0.0
+123,Edgar County,<150k,279,72,25.81
+124,Edwards County,150k-300k,5,2,40.0
+125,Edwards County,<150k,44,20,45.45
+126,Effingham County,150k-300k,154,27,17.53
+127,Effingham County,1M-1.5M,1,1,100.0
+128,Effingham County,300k-500k,29,4,13.79
+129,Effingham County,500k-750k,10,1,10.0
+130,Effingham County,750k-1M,3,1,33.33
+131,Effingham County,<150k,296,105,35.47
+132,Fayette County,150k-300k,58,11,18.97
+133,Fayette County,2M+,1,0,0.0
+134,Fayette County,300k-500k,13,1,7.69
+135,Fayette County,500k-750k,1,0,0.0
+136,Fayette County,750k-1M,1,0,0.0
+137,Fayette County,<150k,251,82,32.67
+138,Ford County,150k-300k,72,8,11.11
+139,Ford County,300k-500k,4,3,75.0
+140,Ford County,500k-750k,2,1,50.0
+141,Ford County,<150k,227,61,26.87
+142,Franklin County,150k-300k,118,29,24.58
+143,Franklin County,1M-1.5M,1,0,0.0
+144,Franklin County,300k-500k,14,3,21.43
+145,Franklin County,500k-750k,3,0,0.0
+146,Franklin County,750k-1M,1,0,0.0
+147,Franklin County,<150k,418,152,36.36
+148,Fulton County,150k-300k,108,9,8.33
+149,Fulton County,1M-1.5M,2,0,0.0
+150,Fulton County,300k-500k,14,1,7.14
+151,Fulton County,<150k,534,117,21.91
+152,Gallatin County,150k-300k,14,7,50.0
+153,Gallatin County,<150k,55,19,34.55
+154,Greene County,150k-300k,30,3,10.0
+155,Greene County,300k-500k,4,0,0.0
+156,Greene County,<150k,157,43,27.39
+157,Grundy County,1.5M-2M,1,0,0.0
+158,Grundy County,150k-300k,551,73,13.25
+159,Grundy County,2M+,1,0,0.0
+160,Grundy County,300k-500k,206,14,6.8
+161,Grundy County,500k-750k,16,3,18.75
+162,Grundy County,750k-1M,1,0,0.0
+163,Grundy County,<150k,570,182,31.93
+164,Hamilton County,150k-300k,24,3,12.5
+165,Hamilton County,300k-500k,8,0,0.0
+166,Hamilton County,500k-750k,1,0,0.0
+167,Hamilton County,<150k,76,28,36.84
+168,Hancock County,150k-300k,39,11,28.21
+169,Hancock County,300k-500k,12,0,0.0
+170,Hancock County,<150k,203,47,23.15
+171,Hardin County,150k-300k,11,2,18.18
+172,Hardin County,300k-500k,1,0,0.0
+173,Hardin County,<150k,32,13,40.62
+174,Henderson County,150k-300k,9,2,22.22
+175,Henderson County,300k-500k,1,1,100.0
+176,Henderson County,<150k,45,15,33.33
+177,Henry County,150k-300k,242,30,12.4
+178,Henry County,1M-1.5M,1,0,0.0
+179,Henry County,300k-500k,35,2,5.71
+180,Henry County,500k-750k,8,0,0.0
+181,Henry County,750k-1M,1,0,0.0
+182,Henry County,<150k,676,143,21.15
+183,Iroquois County,1.5M-2M,1,0,0.0
+184,Iroquois County,150k-300k,107,18,16.82
+185,Iroquois County,300k-500k,18,8,44.44
+186,Iroquois County,500k-750k,2,0,0.0
+187,Iroquois County,<150k,304,88,28.95
+188,Jackson County,150k-300k,155,35,22.58
+189,Jackson County,1M-1.5M,1,0,0.0
+190,Jackson County,2M+,3,0,0.0
+191,Jackson County,300k-500k,42,4,9.52
+192,Jackson County,500k-750k,8,1,12.5
+193,Jackson County,750k-1M,6,2,33.33
+194,Jackson County,<150k,442,157,35.52
+195,Jasper County,150k-300k,25,6,24.0
+196,Jasper County,300k-500k,5,0,0.0
+197,Jasper County,500k-750k,2,0,0.0
+198,Jasper County,<150k,102,33,32.35
+199,Jefferson County,150k-300k,144,29,20.14
+200,Jefferson County,2M+,1,0,0.0
+201,Jefferson County,300k-500k,29,3,10.34
+202,Jefferson County,500k-750k,5,2,40.0
+203,Jefferson County,<150k,447,159,35.57
+204,Jersey County,150k-300k,151,16,10.6
+205,Jersey County,2M+,1,0,0.0
+206,Jersey County,300k-500k,34,3,8.82
+207,Jersey County,500k-750k,9,1,11.11
+208,Jersey County,<150k,330,64,19.39
+209,Jo Daviess County,150k-300k,136,23,16.91
+210,Jo Daviess County,1M-1.5M,1,1,100.0
+211,Jo Daviess County,300k-500k,62,7,11.29
+212,Jo Daviess County,500k-750k,12,3,25.0
+213,Jo Daviess County,<150k,250,71,28.4
+214,Johnson County,150k-300k,82,26,31.71
+215,Johnson County,300k-500k,17,2,11.76
+216,Johnson County,500k-750k,4,0,0.0
+217,Johnson County,750k-1M,1,0,0.0
+218,Johnson County,<150k,109,37,33.94
+219,Kane County,1.5M-2M,11,4,36.36
+220,Kane County,150k-300k,4499,773,17.18
+221,Kane County,1M-1.5M,44,10,22.73
+222,Kane County,2M+,21,3,14.29
+223,Kane County,300k-500k,3192,369,11.56
+224,Kane County,500k-750k,730,90,12.33
+225,Kane County,750k-1M,90,13,14.44
+226,Kane County,<150k,4612,1696,36.77
+227,Kankakee County,1.5M-2M,3,1,33.33
+228,Kankakee County,150k-300k,850,116,13.65
+229,Kankakee County,1M-1.5M,4,0,0.0
+230,Kankakee County,2M+,5,3,60.0
+231,Kankakee County,300k-500k,217,25,11.52
+232,Kankakee County,500k-750k,13,2,15.38
+233,Kankakee County,750k-1M,4,0,0.0
+234,Kankakee County,<150k,1404,487,34.69
+235,Kendall County,150k-300k,1334,245,18.37
+236,Kendall County,1M-1.5M,6,2,33.33
+237,Kendall County,2M+,5,1,20.0
+238,Kendall County,300k-500k,1316,155,11.78
+239,Kendall County,500k-750k,189,27,14.29
+240,Kendall County,750k-1M,12,2,16.67
+241,Kendall County,<150k,1564,584,37.34
+242,Knox County,150k-300k,127,13,10.24
+243,Knox County,2M+,1,0,0.0
+244,Knox County,300k-500k,22,0,0.0
+245,Knox County,500k-750k,3,0,0.0
+246,Knox County,750k-1M,1,0,0.0
+247,Knox County,<150k,868,221,25.46
+248,LaSalle County,150k-300k,594,73,12.29
+249,LaSalle County,1M-1.5M,4,0,0.0
+250,LaSalle County,2M+,1,0,0.0
+251,LaSalle County,300k-500k,120,5,4.17
+252,LaSalle County,500k-750k,21,1,4.76
+253,LaSalle County,750k-1M,2,0,0.0
+254,LaSalle County,<150k,1312,322,24.54
+255,Lake County,1.5M-2M,39,5,12.82
+256,Lake County,150k-300k,5295,1005,18.98
+257,Lake County,1M-1.5M,195,23,11.79
+258,Lake County,2M+,44,8,18.18
+259,Lake County,300k-500k,3320,391,11.78
+260,Lake County,500k-750k,1305,114,8.74
+261,Lake County,750k-1M,395,44,11.14
+262,Lake County,<150k,5803,2200,37.91
+263,Lawrence County,150k-300k,33,7,21.21
+264,Lawrence County,500k-750k,1,0,0.0
+265,Lawrence County,<150k,177,64,36.16
+266,Lee County,150k-300k,143,17,11.89
+267,Lee County,300k-500k,23,3,13.04
+268,Lee County,500k-750k,5,0,0.0
+269,Lee County,<150k,379,102,26.91
+270,Livingston County,150k-300k,153,19,12.42
+271,Livingston County,300k-500k,26,2,7.69
+272,Livingston County,500k-750k,2,0,0.0
+273,Livingston County,750k-1M,1,0,0.0
+274,Livingston County,<150k,557,115,20.65
+275,Logan County,150k-300k,114,11,9.65
+276,Logan County,1M-1.5M,1,1,100.0
+277,Logan County,300k-500k,15,1,6.67
+278,Logan County,500k-750k,2,0,0.0
+279,Logan County,750k-1M,1,0,0.0
+280,Logan County,<150k,510,106,20.78
+281,Macon County,1.5M-2M,3,1,33.33
+282,Macon County,150k-300k,427,49,11.48
+283,Macon County,1M-1.5M,1,1,100.0
+284,Macon County,2M+,1,0,0.0
+285,Macon County,300k-500k,73,8,10.96
+286,Macon County,500k-750k,20,3,15.0
+287,Macon County,750k-1M,6,0,0.0
+288,Macon County,<150k,1417,382,26.96
+289,Macoupin County,150k-300k,211,23,10.9
+290,Macoupin County,300k-500k,41,7,17.07
+291,Macoupin County,500k-750k,5,0,0.0
+292,Macoupin County,<150k,769,180,23.41
+293,Madison County,1.5M-2M,2,0,0.0
+294,Madison County,150k-300k,1969,207,10.51
+295,Madison County,1M-1.5M,9,2,22.22
+296,Madison County,2M+,8,0,0.0
+297,Madison County,300k-500k,659,52,7.89
+298,Madison County,500k-750k,138,12,8.7
+299,Madison County,750k-1M,25,2,8.0
+300,Madison County,<150k,4657,1238,26.58
+301,Marion County,150k-300k,142,27,19.01
+302,Marion County,2M+,2,0,0.0
+303,Marion County,300k-500k,17,6,35.29
+304,Marion County,500k-750k,1,0,0.0
+305,Marion County,<150k,510,167,32.75
+306,Marshall County,150k-300k,64,4,6.25
+307,Marshall County,300k-500k,11,3,27.27
+308,Marshall County,500k-750k,6,0,0.0
+309,Marshall County,750k-1M,1,0,0.0
+310,Marshall County,<150k,210,51,24.29
+311,Mason County,150k-300k,32,4,12.5
+312,Mason County,300k-500k,5,0,0.0
+313,Mason County,500k-750k,2,1,50.0
+314,Mason County,<150k,218,55,25.23
+315,Massac County,150k-300k,39,10,25.64
+316,Massac County,300k-500k,11,3,27.27
+317,Massac County,<150k,120,55,45.83
+318,McDonough County,150k-300k,67,6,8.96
+319,McDonough County,300k-500k,10,1,10.0
+320,McDonough County,500k-750k,2,0,0.0
+321,McDonough County,<150k,276,58,21.01
+322,McHenry County,1.5M-2M,4,1,25.0
+323,McHenry County,150k-300k,3233,460,14.23
+324,McHenry County,1M-1.5M,20,4,20.0
+325,McHenry County,2M+,10,2,20.0
+326,McHenry County,300k-500k,2114,228,10.79
+327,McHenry County,500k-750k,340,32,9.41
+328,McHenry County,750k-1M,19,3,15.79
+329,McHenry County,<150k,3811,1321,34.66
+330,McLean County,1.5M-2M,1,0,0.0
+331,McLean County,150k-300k,1405,117,8.33
+332,McLean County,1M-1.5M,3,0,0.0
+333,McLean County,2M+,5,0,0.0
+334,McLean County,300k-500k,482,40,8.3
+335,McLean County,500k-750k,71,7,9.86
+336,McLean County,750k-1M,7,0,0.0
+337,McLean County,<150k,1797,434,24.15
+338,Menard County,1.5M-2M,1,0,0.0
+339,Menard County,150k-300k,66,4,6.06
+340,Menard County,300k-500k,19,0,0.0
+341,Menard County,500k-750k,2,0,0.0
+342,Menard County,<150k,161,37,22.98
+343,Mercer County,150k-300k,70,8,11.43
+344,Mercer County,300k-500k,12,0,0.0
+345,Mercer County,500k-750k,1,0,0.0
+346,Mercer County,<150k,253,50,19.76
+347,Monroe County,150k-300k,287,35,12.2
+348,Monroe County,1M-1.5M,1,0,0.0
+349,Monroe County,300k-500k,171,12,7.02
+350,Monroe County,500k-750k,44,7,15.91
+351,Monroe County,750k-1M,6,0,0.0
+352,Monroe County,<150k,423,130,30.73
+353,Montgomery County,150k-300k,74,7,9.46
+354,Montgomery County,300k-500k,14,1,7.14
+355,Montgomery County,500k-750k,3,1,33.33
+356,Montgomery County,<150k,293,80,27.3
+357,Morgan County,150k-300k,91,12,13.19
+358,Morgan County,2M+,1,1,100.0
+359,Morgan County,300k-500k,18,2,11.11
+360,Morgan County,500k-750k,1,0,0.0
+361,Morgan County,<150k,380,100,26.32
+362,Moultrie County,150k-300k,44,6,13.64
+363,Moultrie County,300k-500k,9,1,11.11
+364,Moultrie County,500k-750k,1,0,0.0
+365,Moultrie County,<150k,186,59,31.72
+366,Ogle County,150k-300k,345,35,10.14
+367,Ogle County,300k-500k,85,8,9.41
+368,Ogle County,500k-750k,7,2,28.57
+369,Ogle County,750k-1M,1,0,0.0
+370,Ogle County,<150k,603,156,25.87
+371,Peoria County,150k-300k,1057,128,12.11
+372,Peoria County,1M-1.5M,7,0,0.0
+373,Peoria County,2M+,4,0,0.0
+374,Peoria County,300k-500k,288,26,9.03
+375,Peoria County,500k-750k,56,5,8.93
+376,Peoria County,750k-1M,12,0,0.0
+377,Peoria County,<150k,2698,646,23.94
+378,Perry County,150k-300k,55,12,21.82
+379,Perry County,300k-500k,5,2,40.0
+380,Perry County,500k-750k,1,0,0.0
+381,Perry County,750k-1M,1,0,0.0
+382,Perry County,<150k,177,63,35.59
+383,Piatt County,150k-300k,131,19,14.5
+384,Piatt County,1M-1.5M,2,0,0.0
+385,Piatt County,300k-500k,42,1,2.38
+386,Piatt County,500k-750k,8,0,0.0
+387,Piatt County,<150k,226,40,17.7
+388,Pike County,150k-300k,28,4,14.29
+389,Pike County,300k-500k,4,1,25.0
+390,Pike County,<150k,112,22,19.64
+391,Pope County,150k-300k,20,4,20.0
+392,Pope County,300k-500k,1,0,0.0
+393,Pope County,<150k,27,8,29.63
+394,Pulaski County,150k-300k,13,3,23.08
+395,Pulaski County,<150k,38,26,68.42
+396,Putnam County,150k-300k,29,4,13.79
+397,Putnam County,300k-500k,10,3,30.0
+398,Putnam County,750k-1M,1,1,100.0
+399,Putnam County,<150k,59,16,27.12
+400,Randolph County,150k-300k,94,9,9.57
+401,Randolph County,300k-500k,18,1,5.56
+402,Randolph County,500k-750k,1,0,0.0
+403,Randolph County,<150k,340,76,22.35
+404,Richland County,1.5M-2M,1,1,100.0
+405,Richland County,150k-300k,39,14,35.9
+406,Richland County,1M-1.5M,1,0,0.0
+407,Richland County,300k-500k,7,1,14.29
+408,Richland County,500k-750k,1,0,0.0
+409,Richland County,<150k,92,42,45.65
+410,Rock Island County,150k-300k,727,67,9.22
+411,Rock Island County,1M-1.5M,1,0,0.0
+412,Rock Island County,2M+,6,0,0.0
+413,Rock Island County,300k-500k,125,12,9.6
+414,Rock Island County,500k-750k,19,4,21.05
+415,Rock Island County,750k-1M,6,0,0.0
+416,Rock Island County,<150k,2365,577,24.4
+417,Saline County,150k-300k,100,33,33.0
+418,Saline County,300k-500k,13,1,7.69
+419,Saline County,500k-750k,1,0,0.0
+420,Saline County,<150k,264,74,28.03
+421,Sangamon County,150k-300k,1302,109,8.37
+422,Sangamon County,1M-1.5M,4,0,0.0
+423,Sangamon County,2M+,4,1,25.0
+424,Sangamon County,300k-500k,418,27,6.46
+425,Sangamon County,500k-750k,73,7,9.59
+426,Sangamon County,750k-1M,17,0,0.0
+427,Sangamon County,<150k,2874,646,22.48
+428,Schuyler County,150k-300k,17,2,11.76
+429,Schuyler County,300k-500k,2,0,0.0
+430,Schuyler County,<150k,72,13,18.06
+431,Scott County,150k-300k,6,0,0.0
+432,Scott County,300k-500k,3,1,33.33
+433,Scott County,<150k,38,9,23.68
+434,Shelby County,150k-300k,61,8,13.11
+435,Shelby County,300k-500k,12,3,25.0
+436,Shelby County,500k-750k,1,0,0.0
+437,Shelby County,750k-1M,1,0,0.0
+438,Shelby County,<150k,166,50,30.12
+439,St. Clair County,1.5M-2M,2,0,0.0
+440,St. Clair County,150k-300k,2033,273,13.43
+441,St. Clair County,1M-1.5M,6,1,16.67
+442,St. Clair County,2M+,6,0,0.0
+443,St. Clair County,300k-500k,1001,114,11.39
+444,St. Clair County,500k-750k,168,15,8.93
+445,St. Clair County,750k-1M,19,0,0.0
+446,St. Clair County,<150k,4013,1425,35.51
+447,Stark County,150k-300k,16,1,6.25
+448,Stark County,300k-500k,2,0,0.0
+449,Stark County,500k-750k,1,0,0.0
+450,Stark County,<150k,76,11,14.47
+451,Stephenson County,150k-300k,152,17,11.18
+452,Stephenson County,300k-500k,18,0,0.0
+453,Stephenson County,500k-750k,7,1,14.29
+454,Stephenson County,750k-1M,1,0,0.0
+455,Stephenson County,<150k,557,151,27.11
+456,Tazewell County,150k-300k,875,74,8.46
+457,Tazewell County,1M-1.5M,2,0,0.0
+458,Tazewell County,2M+,1,1,100.0
+459,Tazewell County,300k-500k,197,18,9.14
+460,Tazewell County,500k-750k,24,1,4.17
+461,Tazewell County,750k-1M,9,0,0.0
+462,Tazewell County,<150k,2186,431,19.72
+463,Union County,150k-300k,42,14,33.33
+464,Union County,300k-500k,10,3,30.0
+465,Union County,500k-750k,1,0,0.0
+466,Union County,<150k,129,34,26.36
+467,Vermilion County,150k-300k,232,35,15.09
+468,Vermilion County,1M-1.5M,1,0,0.0
+469,Vermilion County,2M+,3,2,66.67
+470,Vermilion County,300k-500k,25,1,4.0
+471,Vermilion County,500k-750k,5,3,60.0
+472,Vermilion County,750k-1M,1,0,0.0
+473,Vermilion County,<150k,939,236,25.13
+474,Wabash County,150k-300k,30,9,30.0
+475,Wabash County,300k-500k,1,0,0.0
+476,Wabash County,<150k,86,36,41.86
+477,Warren County,150k-300k,40,3,7.5
+478,Warren County,2M+,1,1,100.0
+479,Warren County,300k-500k,6,1,16.67
+480,Warren County,750k-1M,1,0,0.0
+481,Warren County,<150k,163,42,25.77
+482,Washington County,150k-300k,52,7,13.46
+483,Washington County,300k-500k,22,2,9.09
+484,Washington County,500k-750k,3,0,0.0
+485,Washington County,<150k,176,58,32.95
+486,Wayne County,150k-300k,31,9,29.03
+487,Wayne County,<150k,132,62,46.97
+488,White County,150k-300k,48,14,29.17
+489,White County,1M-1.5M,1,1,100.0
+490,White County,300k-500k,2,1,50.0
+491,White County,500k-750k,2,0,0.0
+492,White County,750k-1M,1,1,100.0
+493,White County,<150k,150,48,32.0
+494,Whiteside County,150k-300k,173,27,15.61
+495,Whiteside County,1M-1.5M,1,0,0.0
+496,Whiteside County,300k-500k,29,5,17.24
+497,Whiteside County,500k-750k,2,1,50.0
+498,Whiteside County,<150k,652,149,22.85
+499,Will County,1.5M-2M,11,4,36.36
+500,Will County,150k-300k,6315,1218,19.29
+501,Will County,1M-1.5M,57,9,15.79
+502,Will County,2M+,8,1,12.5
+503,Will County,300k-500k,4159,549,13.2
+504,Will County,500k-750k,1268,154,12.15
+505,Will County,750k-1M,179,20,11.17
+506,Will County,<150k,7023,2728,38.84
+507,Williamson County,1.5M-2M,1,0,0.0
+508,Williamson County,150k-300k,447,79,17.67
+509,Williamson County,1M-1.5M,1,0,0.0
+510,Williamson County,300k-500k,125,17,13.6
+511,Williamson County,500k-750k,23,1,4.35
+512,Williamson County,750k-1M,4,0,0.0
+513,Williamson County,<150k,844,232,27.49
+514,Winnebago County,1.5M-2M,1,0,0.0
+515,Winnebago County,150k-300k,2113,269,12.73
+516,Winnebago County,1M-1.5M,8,0,0.0
+517,Winnebago County,2M+,12,2,16.67
+518,Winnebago County,300k-500k,313,38,12.14
+519,Winnebago County,500k-750k,43,7,16.28
+520,Winnebago County,750k-1M,4,1,25.0
+521,Winnebago County,<150k,4611,1298,28.15
+522,Woodford County,150k-300k,254,18,7.09
+523,Woodford County,1M-1.5M,1,0,0.0
+524,Woodford County,300k-500k,69,4,5.8
+525,Woodford County,500k-750k,11,0,0.0
+526,Woodford County,750k-1M,4,0,0.0
+527,Woodford County,<150k,492,94,19.11
