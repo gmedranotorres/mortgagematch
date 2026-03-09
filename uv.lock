@@ -394,7 +394,9 @@ dependencies = [
     { name = "pandas" },
     { name = "polars" },
     { name = "pyarrow" },
+    { name = "pytest" },
     { name = "requests" },
+    { name = "ruff" },
 ]
 
 [package.optional-dependencies]
@@ -413,8 +415,10 @@ requires-dist = [
     { name = "pandas", specifier = ">=2.2" },
     { name = "polars", specifier = ">=1.38.1" },
     { name = "pyarrow", specifier = ">=16.1" },
+    { name = "pytest", specifier = ">=9.0.2" },
     { name = "pytest", marker = "extra == 'dev'", specifier = ">=8.0" },
     { name = "requests", specifier = ">=2.32" },
+    { name = "ruff", specifier = ">=0.14.14" },
     { name = "ruff", marker = "extra == 'dev'", specifier = ">=0.6" },
 ]
 provides-extras = ["dev"]

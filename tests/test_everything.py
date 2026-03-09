@@ -59,3 +59,20 @@ def test_originated_becomes_1_and_denied_becomes_0():
     df["outcome_binary"] = (df["outcome"] == "originated").astype(int)
 
     assert df["outcome_binary"].tolist() == [1, 0, 1]
+
+# running test to check if the data files are downloaded on not?
+# texting for random file in raw files and then a few in processed
+
+def test_hmda_file_download():
+    assert(RAW_DIR/'hmda_2024.csv').exists()
+
+def test_lenders_file_download():
+    assert(RAW_DIR/'hmda_lenders_2024.csv').exists()
+   
+def test_processed_hmda_download():
+    assert(PROCESSED_DIR/'hmda_il_2024_main.csv').exists()
+
+def test_lenders_by_denial_file_download():
+    assert(PROCESSED_DIR/'lenders_by_denial.csv').exists()
+
+

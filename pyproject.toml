@@ -13,6 +13,8 @@ dependencies = [
   "dash>=4.0.0",
   "polars>=1.38.1",
   "altair>=6.0.0",
+  "ruff>=0.14.14",
+  "pytest>=9.0.2",
 ]
 
 [project.optional-dependencies]
