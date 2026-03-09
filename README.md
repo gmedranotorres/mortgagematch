@@ -1,18 +1,8 @@
-# project-data-4-decisions
+# MortgageMatch (Illinois Mortgage Data Pipeline) Abstract
 
-# MortgageMatch (Illinois Mortgage Data Pipeline)
+MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records with U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis.
 
-MortgageMatch is a beginner-friendly Python project that builds a simple data pipeline to analyze mortgage application outcomes in Illinois.
-
-It downloads raw data from public sources, cleans and combines the data, creates a processed dataset, and generates an HTML report with useful summaries such as:
-
-- statewide approval and denial rates
-- top counties by denial rate
-- top lenders by loan volume
-- denial rates by income group and loan size
-- mortgage rate context (Freddie Mac / FRED)
-
-This project is designed to be easy to extend in the later part of our lives.
+The application allows users to interact with the data through slicers such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, loan purpose, and loan amount. MortgageMatch gives users a practical way to investigate how lending outcomes vary across segments of the Illinois housing market.
 
 ## What this project does
 

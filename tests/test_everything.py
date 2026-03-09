@@ -1,5 +1,5 @@
 from pathlib import Path
-
+import pytest
 import pandas as pd
 
 RAW_DIR = Path("src/data/raw")
@@ -57,7 +57,6 @@ def test_originated_becomes_1_and_denied_becomes_0():
 
     #to check if originated becomes 1, denied becomes 0
     df["outcome_binary"] = (df["outcome"] == "originated").astype(int)
-
     assert df["outcome_binary"].tolist() == [1, 0, 1]
 
 # running test to check if the data files are downloaded on not?
@@ -75,4 +74,13 @@ def test_processed_hmda_download():
 def test_lenders_by_denial_file_download():
     assert(PROCESSED_DIR/'lenders_by_denial.csv').exists()
 
+def test_hmda_main_columns():
+    df = pd.read_csv(PROCESSED_DIR / "hmda_il_2024_main.csv")
+    expected_cols = ["lender_name","county_name","county_code", 
+                     "loan_amount","applicant_age"]
+    assert all(col in df.columns for col in expected_cols)
 
+def test_denial_by_county_columns():
+    df = pd.read_csv(PROCESSED_DIR / "denial_by_county.csv")
+    expected_cols = ["county_name", "denial_rate",]
+    assert all(col in df.columns for col in expected_cols)
