@@ -8,3 +8,4 @@ REPORTS_DIR = BASE_DIR / "reports"
 
 DEFAULT_YEAR = 2024
 MIN_LENDER_N = 50
+FILENAME = "hmda_il_2024_main.csv"

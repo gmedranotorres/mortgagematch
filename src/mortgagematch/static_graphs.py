@@ -5,22 +5,6 @@
 
 import polars as pl 
 import altair as alt
-import pandas as pd
-from pathlib import Path
-from config import PROCESSED_DIR
-
-processed = PROCESSED_DIR / "hmda_il_2024_core.csv"
-main_df = pl.read_csv(processed)
-denialcounty = PROCESSED_DIR / "denial_by_county.csv"
-dc = pl.read_csv(denialcounty)
-denialincome = PROCESSED_DIR / "denial_by_income_band.csv"
-di = pl.read_csv(denialincome)
-denial_by_county_loan = PROCESSED_DIR / "denial_by_county_loan_band.csv"
-dib = pl.read_csv(denial_by_county_loan)
-lenders_by_denial = PROCESSED_DIR / "lenders_by_denial.csv"
-ld = pl.read_csv(lenders_by_denial)
-denial_by_county_income_band = PROCESSED_DIR / "denial_by_county_income_band.csv"
-dcib = pl.read_csv(denial_by_county_income_band)
 
 
 def denial_by_county(dc):
