@@ -37,7 +37,7 @@ MortgageMatch has four main layers:
 
 
 ## Screenshot
-Link from github
+[Link from github](https://github.com/uchicago-2026-capp30122/project-data-4-decisions/tree/main/screenshots)
 
 
 ## How to Run
