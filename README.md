@@ -1,64 +1,62 @@
-# MortgageMatch (Illinois Mortgage Data Pipeline) Abstract
-
-MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records with U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis.
-
-The application allows users to interact with the data through slicers such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, loan purpose, and loan amount. MortgageMatch gives users a practical way to investigate how lending outcomes vary across segments of the Illinois housing market.
-
-## What this project does
-
-The pipeline focuses on Illinois HMDA mortgage application data for a selected year (default is **2024**).
-
-It performs the following steps:
-
-1. Downloads raw data from APIs and public sources
-2. Cleans and filters the HMDA data
-3. Creates helpful grouped variables (income bands and loan amount bands)
-4. Merges county-level demographic data (ACS)
-5. Generates a clean HTML report for quick analysis
+# MortgageMatch
 
 
-## Who this is for
-This project is a good fit if you are:
-- building a policy / public data analysis project
-- interested in mortgage access and denial patterns
-- looking for a portfolio project with a complete workflow
+## Final Abstract
+MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records, U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis. The application allows users to interact with the data through filters such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, loan purpose, and loan amount. 
 
-## Project workflow at a glance
 
-The project has three main stages:
+## Team Members
+- Ahmed Raza Khan Lodhi
+- Gabriela Norley Medrano Torres
+- Muhammad Ijlal Khan
+- Azatbek Nurbekov
 
-### 1) Download raw data
-Downloads HMDA records, lender names, county demographic data, county names, and mortgage rates.
 
-### 2) Build processed dataset
-Keeps only key columns, filters outcomes, creates analysis-ready variables, and merges county context if available.
+## What the Project Does
+MortgageMatch has four main layers:
 
-### 3) Generate report
-Creates an HTML report with tables and an optional county map.
+1. **Data acquisition**
+   - downloads Illinois HMDA application records
+   - downloads HMDA lender metadata
+   - downloads Illinois ACS county-level socioeconomic indicators
 
-## Data sources used
+2. **Data reconciliation and processing**
+   - joins lender names to HMDA using `lei`
+   - joins county names using `county_code`
+   - joins ACS indicators to the mortgage dataset by `county_name`
+   - creates analysis fields such as `outcome`, `outcome_binary`, `income_band`, and `loan_amount_band`
 
-This project pulls data from public sources, including:
+3. **Analysis and metrics**
+   - computes statewide summary metrics
+   - computes county-level and income-band denial summaries
+   - supports lender- and county-level comparisons
 
-- **CFPB / FFIEC HMDA API** for mortgage application records
-- **HMDA filers API** for lender names (LEI to lender mapping)
-- **U.S. Census ACS API** for county-level demographics
-- **Census county names API** for county name lookup
-- **FRED (Freddie Mac PMMS series)** for 30-year mortgage rates
+4. **Interactive output**
+   - slicers in the app for applicant age and income range
+   - dashboard charts for income, purpose, loan amount, lender outcomes, heatmaps, and scatterplots
 
-## Project structure 
 
-mortgagematch/
-├─ mortgagematch/
-│  ├─ config.py
-│  ├─ download_hmda.py
-│  ├─ download_lenders.py
-│  ├─ download_acs.py
-│  ├─ download_county_names.py
-│  ├─ download_rates.py
-│  ├─ build.py
-│  ├─ report.py
-├─ data/
-│  ├─ raw/
-│  └─ processed/
-└─ reports/
+## Screenshot
+Link from github
+
+
+## How to Run
+These are the intended command-line steps for the final project. To run this following commands, you need to be in directory “project-data-4-decisions”:
+uv run python -m src.mortgagematch.get_all
+uv run python -m src.mortgagematch.processed
+uv run python -m src.mortgagematch.app
+
+
+## Data Sources
+1. **CFPB / FFIEC HMDA Data Browser API**  
+   Illinois HMDA application records for originated and denied loans.
+
+2. **CFPB / FFIEC HMDA Filers endpoint**  
+   Lender metadata used to map LEIs to lender names.
+
+3. **U.S. Census Bureau ACS 5-Year API (2022)**  
+   County-level socioeconomic indicators for Illinois including income, poverty, unemployment, education, rent, home value, and housing tenure.
+
+
+## Project Video
+https://www.youtube.com/watch?v=2Lru3lukzRI
