@@ -36,6 +36,7 @@ There were few data limitations:
 The project is organized as a multi-stage Python pipeline with a front-end layer.
 ## Repository / Module Structure
 project-root/
+
 └── milestones/
 │       ├── final.md
 └── screenshots/
