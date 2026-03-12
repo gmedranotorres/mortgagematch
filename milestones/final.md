@@ -38,35 +38,65 @@ The project is organized as a multi-stage Python pipeline with a front-end layer
 project-root/
 
 └── milestones/
+
 │       ├── final.md
+
 └── screenshots/
+
 │       ├── 1. Screenshot.png
+
 │       ├── 2. Screenshot.png
+
 │       ├── 3. Screenshot.png
+
 └── src/
+
 │   └──  data/
+
 │       ├── processed/
+
 │       ├── raw/
+
 │   └── mortgagematch/
+
 │       ├── __pycache__/
+
 │       ├── assets/
+
 │       ├── pages/
+
 │       ├── __init__.py
+
 │       ├── app.py
+
 │       ├── charts.py
+
 │       ├── config.py
+
 │       ├── get_all.py
+
 │       ├── get_census.py
+
 │       ├── get_hmda.py
+
 │       ├── main.py
+
 │       ├── metrics.py
+
 │       ├── processed.py
+
 │       ├── static_graphs.py
+
 └── tests/
+
 │   └── test_everything.py
+
 └── .gitignore
+
 └── README.md
+
 └── pyproject.toml
+
 └── uv.lock
 
 ### Data ingestion modules
