@@ -71,10 +71,10 @@ project-root/
 ### Data ingestion modules
 - **’get_hmda.py’** downloads Illinois HMDA records and lender metadata.
 - **’get_census.py’** downloads Illinois ACS county indicators and county reference data.
-- **’get_all.py’** acts as an orchestrator that runs all acquisition steps together.
+- **’get_all.py’** runs all acquisition steps together.
 
 ### Data cleaning and reconciliation module
-- **’processed.py’** reads the raw files, filters the HMDA data, engineers the main variables, and performs the key joins across lender and county data.
+- **’processed.py’** reads the raw files, filters the HMDA data, create the main variables, and perform the joins across lender and county data.
 
 ### Metrics and analysis modules
 - **’metrics.py’** computes statewide summary metrics, county-level denial rates, income-band summaries, and lender-level denial summaries, then writes processed outputs to disk.
