@@ -1,6 +1,7 @@
 import math
 
 import pandas as pd
+import pytest
 
 from src.mortgagematch.config import FILENAME, PROCESSED_DIR, RAW_DIR
 from src.mortgagematch.processed import ACS_KEEP, income_band, loan_band
@@ -49,6 +50,10 @@ def test_originated_becomes_1_and_denied_becomes_0():
 # checking that the data files are downloaded and processed
 
 
+@pytest.mark.skipif(
+    not (RAW_DIR / "hmda_2024.csv").exists(),
+    reason="raw HMDA file not downloaded; run get_all",
+)
 def test_hmda_file_download():
     assert (RAW_DIR / "hmda_2024.csv").exists()
 

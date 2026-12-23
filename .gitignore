@@ -7,8 +7,10 @@ __pycache__/
 .dist-info/
 .venv/
 
-# Data: the files in src/data are committed on purpose so the app runs
-# without the download step (see README)
+# Data: the processed files in src/data are committed on purpose so the app runs
+# without the download step (see README). The raw HMDA file is over 100 MB,
+# so it is downloaded by get_all instead.
+src/data/raw/hmda_*.csv
 
 # OS/editor
 .DS_Store

@@ -1,5 +1,9 @@
 # MortgageMatch
 
+An interactive dashboard of 2024 mortgage approvals and denials across Illinois counties, lenders and income groups.
+
+This is my copy of our team project for Data for Decisions (CAPP 30122) at the University of Chicago, with fixes I made after the course: the Census indicators now join correctly, applications with no reported income stay out of the income groups, the income filter works on the right scale, and lender rankings need at least 50 applications. The original is at [uchicago-2026-capp30122/project-data-4-decisions](https://github.com/uchicago-2026-capp30122/project-data-4-decisions).
+
 ## Final Abstract
 MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records, U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis. The application allows users to interact with the data through filters such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, and loan amount.
 
@@ -60,7 +64,7 @@ To download fresh data and rebuild every file in `src/data` (the HMDA download i
 uv run python -m src.mortgagematch.get_all
 ```
 
-To rebuild only the processed files from the raw data:
+To rebuild only the processed files from the raw data (run `get_all` once first, since the raw HMDA file is too large to keep in the repository):
 
 ```bash
 uv run python -m src.mortgagematch.processed
