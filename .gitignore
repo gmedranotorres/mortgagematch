@@ -7,16 +7,13 @@ __pycache__/
 .dist-info/
 .venv/
 
-# Data
-data/raw/
-data/processed/
-reports/
+# Data: the files in src/data are committed on purpose so the app runs
+# without the download step (see README)
 
 # OS/editor
 .DS_Store
 .vscode/
 .idea/
 
-# uv
+# uv (uv.lock is committed so installs are reproducible)
 .uv/
-uv.lock

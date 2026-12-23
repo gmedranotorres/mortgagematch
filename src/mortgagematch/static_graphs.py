@@ -1,10 +1,13 @@
-# I have followed the lab-5 approch for thhese graphs
-# I have refered to altair documentation for help
+# I have followed the lab-5 approach for these graphs
+# I have referred to altair documentation for help
 # https://altair-viz.github.io/user_guide/generated/core/altair.Scale.html
 # https://altair-viz.github.io/gallery/index.html
 
-import polars as pl 
 import altair as alt
+import polars as pl
+
+from .config import MIN_LENDER_N
+from .processed import INCOME_ORDER, LOAN_ORDER
 
 
 def denial_by_county(dc):
@@ -18,7 +21,7 @@ def denial_by_county(dc):
         alt.Chart(filtered)
         .mark_bar(color='teal')
         .encode(
-            x = alt.X("denial_rate:Q", title = "Denial Rate"),
+            x = alt.X("denial_rate:Q", title = "Denial Rate (%)"),
             y = alt.Y("county_name:N", title = "Counties", sort='-x'),
             tooltip=['county_name', 'denial_rate']
         )
@@ -28,13 +31,17 @@ def denial_by_county(dc):
 def income_loan_scatter(dc):
 # i have used the same data as above here, wanted to show the correlation between 
 # the income and loan amount
-    filtered = dc.select(["avg_loan", "avg_income","denial_rate"]
+    filtered = dc.select(["county_name", "avg_loan", "avg_income", "denial_rate"]
     )
     
     chart = (alt.Chart(filtered).mark_circle(color='teal').encode(
     x= alt.X('avg_income:Q', title='Average Income (000 $)'),
-    y=alt.Y('avg_loan:Q',title='Average Loan Amount', scale=alt.Scale(domain=[0, 400000])),
-    tooltip=['avg_income', 'avg_loan'])
+    y=alt.Y('avg_loan:Q', title='Average Loan Amount ($)'),
+    tooltip=[
+        alt.Tooltip('county_name:N', title='County'),
+        alt.Tooltip('avg_income:Q', title='Avg income ($000s)', format=',.0f'),
+        alt.Tooltip('avg_loan:Q', title='Avg loan ($)', format=',.0f'),
+    ])
     .properties(title="Relationship between Income and Loan Amount", width = 350, height = 200))
     return chart
 
@@ -53,8 +60,8 @@ def denial_rate_heatmap(dcib):
     #plot counties on x axis
     chart = alt.Chart(filtered).mark_rect().encode(
     x=alt.X('county_name:N', title= 'Counties'),
-    y=alt.Y('income_band:N', title = 'Income Groups'), 
-    color= alt.Color('denial_rate:Q', scale=alt.Scale(scheme='tealblues')),
+    y=alt.Y('income_band:N', title = 'Income Groups', sort=INCOME_ORDER), 
+    color= alt.Color('denial_rate:Q', title='Denial Rate (%)', scale=alt.Scale(scheme='tealblues')),
     tooltip = ['county_name', 'income_band', 'denial_rate', 'n_apps']
     ).properties(title="Denial Rate by County and Income Band",
                  width=500,height=250)
@@ -62,23 +69,28 @@ def denial_rate_heatmap(dcib):
 
 def lender_by_denial_bar(ld):
     # plotting the top lenders having the denial rate
-    # there are more than 1k lenders and few are having 100 percent denial rate
-    #because of 1 application processed which is denied, so I excluded these
+    # there are more than 1k lenders and many of them processed only a handful of
+    # applications, which gives extreme rates, so only lenders with at least
+    # MIN_LENDER_N applications are kept
     filtered = (ld.select(['lender_name', 'n_apps', 'n_denied', 'denial_rate'])
-    .filter(pl.col('denial_rate') != 100)
+    .filter(pl.col('n_apps') >= MIN_LENDER_N)
     .sort('denial_rate', descending=True).head(25)
     )
     chart = (alt.Chart(filtered).mark_bar().encode(
-    alt.X('denial_rate:Q', title='Denial Rate'),
+    alt.X('denial_rate:Q', title='Denial Rate (%)'),
     alt.Y('lender_name:N', sort='-x', title='Lender Names'),
     alt.Color('denial_rate:Q'),
     tooltip = ['lender_name', 'n_apps', 'n_denied', 'denial_rate'])
-    .properties(title="Top Lenders by Denial Rate",width=500,height=250)
+    .properties(
+        title=f"Top Lenders by Denial Rate (min. {MIN_LENDER_N} applications)",
+        width=500,
+        height=250,
+    )
     )
     return chart
 
 def denial_loanband_heatmap(dib):
-     # this heatmap is same as the previous one but using loan amount
+    # this heatmap is same as the previous one but using loan amount
     top_counties = (dib.group_by('county_name').agg(pl.col('n_apps')
     .sum().alias('total'))
     .sort('total', descending=True).head(20))
@@ -88,8 +100,8 @@ def denial_loanband_heatmap(dib):
                 
     chart = alt.Chart(filtered).mark_rect().encode(
     x=alt.X('county_name:N', title= 'Counties'),
-    y=alt.Y('loan_amount_band:N', title = 'Loan Amount '), 
-    color= alt.Color('denial_rate:Q', scale=alt.Scale(scheme='tealblues')),
+    y=alt.Y('loan_amount_band:N', title = 'Loan Amount', sort=LOAN_ORDER), 
+    color= alt.Color('denial_rate:Q', title='Denial Rate (%)', scale=alt.Scale(scheme='tealblues')),
     tooltip = ['county_name', 'loan_amount_band', 'denial_rate', 'n_apps']
     ).properties(title='Denial Rate by County and Loan Amount',
                  width=500,height=250)

@@ -1,25 +1,24 @@
 # pages/home.py - main dashboard page
 
-import polars as pl
 import dash_vega_components as dvc
+import polars as pl
 from dash import html, register_page
 
-from src.mortgagematch.charts import county_map, by_income_band
-
-from src.mortgagematch.static_graphs import (
-    denial_by_county, income_loan_scatter,
-    denial_rate_heatmap, lender_by_denial_bar, denial_loanband_heatmap
-)
-
+from src.mortgagematch.charts import by_income_band, county_map
 from src.mortgagematch.config import FILENAME, PROCESSED_DIR
+from src.mortgagematch.static_graphs import (
+    denial_by_county,
+    denial_loanband_heatmap,
+    denial_rate_heatmap,
+    income_loan_scatter,
+    lender_by_denial_bar,
+)
 
 register_page(__name__, path="/", title="Illinois HMDA 2024")
 
-SCATTER_SAMPLE_N = 3000
-
 
 def load_data(path: str = str(PROCESSED_DIR / FILENAME)) -> pl.DataFrame:
-# load the processed HMDA CSV
+    """Load the processed HMDA CSV."""
     return pl.read_csv(path, infer_schema_length=10_000)
 
 
@@ -30,11 +29,13 @@ def compute_kpis(df: pl.DataFrame) -> dict:
     approval_rate = approval_rate if approval_rate is not None else 0.0
     denial_rate = 1 - approval_rate
 
-    total_vol = df["loan_amount"].sum()
-    median_val = df["loan_amount"].median()
+    # volume and median only count loans that were actually originated
+    originated = df.filter(pl.col("outcome_binary") == 1)["loan_amount"]
+    total_vol = originated.sum()
+    median_val = originated.median()
 
-    n_lenders = df["lei"].n_unique() if "lei" in df.columns else "N/A"
-    n_counties = df["county_code"].n_unique() if "county_code" in df.columns else "N/A"
+    n_lenders = df["lei"].drop_nulls().n_unique()
+    n_counties = df["county_code"].drop_nulls().n_unique()
 
     income_df = by_income_band(df)
     low_denial = income_df.filter(pl.col("income_band") == "<50k")["denial_pct"].item()
@@ -44,8 +45,8 @@ def compute_kpis(df: pl.DataFrame) -> dict:
         "total_apps": total_apps,
         "approval_rate": approval_rate,
         "denial_rate": denial_rate,
-        "total_approved": int(total_apps * approval_rate),
-        "total_denied": int(total_apps * denial_rate),
+        "total_approved": int(df["outcome_binary"].sum()),
+        "total_denied": total_apps - int(df["outcome_binary"].sum()),
         "volume_str": f"${total_vol / 1_000_000_000:.2f}B",
         "median_str": f"${median_val / 1_000:.0f}K",
         "n_lenders": n_lenders,
@@ -56,7 +57,7 @@ def compute_kpis(df: pl.DataFrame) -> dict:
 
 
 def kpi_card(value: str, label: str, sub: str, value_class: str = "kpi-value") -> html.Div:
-# returns one KPI card with a big number, a label, and a small subtitle
+    """One KPI card with a big number, a label, and a small subtitle."""
     return html.Div([
         html.Div(value, className=value_class),
         html.Div(label, className="kpi-label"),
@@ -66,10 +67,9 @@ def kpi_card(value: str, label: str, sub: str, value_class: str = "kpi-value") -
 
 # load data and compute everything up front
 df = load_data()
-dc  = pl.read_csv(PROCESSED_DIR / "denial_by_county.csv")
-di  = pl.read_csv(PROCESSED_DIR / "denial_by_income_band.csv")
+dc = pl.read_csv(PROCESSED_DIR / "denial_by_county.csv")
 dib = pl.read_csv(PROCESSED_DIR / "denial_by_county_loan_band.csv")
-ld  = pl.read_csv(PROCESSED_DIR / "lenders_by_denial.csv")
+ld = pl.read_csv(PROCESSED_DIR / "lenders_by_denial.csv")
 dcib = pl.read_csv(PROCESSED_DIR / "denial_by_county_income_band.csv")
 
 
@@ -131,11 +131,13 @@ layout = html.Div([
     # KPI cards
     html.Div([
         kpi_card(value, label, sub, cls) for value, label, sub, cls in [
-            (f"{kpis['total_apps']:,}",      "Total Applications", "Statewide",                         "kpi-value"),
-            (f"{kpis['approval_rate']:.1%}", "Approval Rate",      f"{kpis['total_approved']:,} loans", "kpi-value val-green"),
-            (f"{kpis['denial_rate']:.1%}",   "Denial Rate",        f"{kpis['total_denied']:,} denied",  "kpi-value val-red"),
-            (kpis["volume_str"],             "Total Loan Volume",  "Originated",                        "kpi-value"),
-            (kpis["median_str"],             "Median Loan",        f"{kpis['n_lenders']} lenders",      "kpi-value"),
+            (f"{kpis['total_apps']:,}", "Total Applications", "Statewide", "kpi-value"),
+            (f"{kpis['approval_rate']:.1%}", "Approval Rate",
+             f"{kpis['total_approved']:,} loans", "kpi-value val-green"),
+            (f"{kpis['denial_rate']:.1%}", "Denial Rate",
+             f"{kpis['total_denied']:,} denied", "kpi-value val-red"),
+            (kpis["volume_str"], "Total Loan Volume", "Originated loans", "kpi-value"),
+            (kpis["median_str"], "Median Loan", f"{kpis['n_lenders']:,} lenders", "kpi-value"),
         ]
     ], className="kpi-container"),
 
@@ -157,7 +159,11 @@ layout = html.Div([
 
     html.Section([
         html.Div("DENIAL RATE BY COUNTY", className="chart-eyebrow", style={"textAlign": "center"}),
-        html.H2("Where are mortgages denied in Illinois?", className="chart-title", style={"textAlign": "center"}),
+        html.H2(
+            "Where are mortgages denied in Illinois?",
+            className="chart-title",
+            style={"textAlign": "center"},
+        ),
         html.Div(
             dvc.Vega(spec=chart_map.to_dict(), opt={"actions": False}),
             style={"display": "flex", "justifyContent": "center", "width": "fit-content", 

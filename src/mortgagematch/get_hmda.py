@@ -5,7 +5,7 @@ from .config import DEFAULT_YEAR, RAW_DIR
 
 HMDA_CSV_BASE = "https://ffiec.cfpb.gov/v2/data-browser-api/view/csv"
 #for lenders LEI and name only
-LENDERS_URL_BASE = "https://ffiec.cfpb.gov/v2/reporting/filers" 
+LENDERS_URL_BASE = "https://ffiec.cfpb.gov/v2/reporting/filers"
 
 
 def get_hmda_il(year: int = DEFAULT_YEAR):
@@ -24,7 +24,7 @@ def get_hmda_il(year: int = DEFAULT_YEAR):
     out.write_bytes(response.content)
 
 
-def get_lenders(year: int = 2024):
+def get_lenders(year: int = DEFAULT_YEAR):
     url = f"{LENDERS_URL_BASE}/{year}"
 
     response = requests.get(url, timeout=60)
@@ -34,7 +34,7 @@ def get_lenders(year: int = 2024):
     #converting the JSON to a table
     lenders = data.get("institutions", [])
     if not lenders:
-        return
+        raise ValueError(f"No lenders returned for {year}")
 
     df = pd.DataFrame(lenders)
 

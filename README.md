@@ -1,8 +1,7 @@
 # MortgageMatch
 
-
 ## Final Abstract
-MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records, U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis. The application allows users to interact with the data through filters such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, loan purpose, and loan amount. 
+MortgageMatch is an interactive Illinois mortgage-lending dashboard built from multiple public data sources. The project combines Home Mortgage Disclosure Act (HMDA) application-level records, U.S. Census American Community Survey county-level indicators and HMDA lender reference data to help users explore patterns in mortgage approvals and denials across borrowers, places, and institutions. It downloads raw HMDA and Census data, standardizes county and lender identifiers, makes analysis-ready variables such as approval outcome, income bands, and loan amount bands, and merges these sources into a unified dataset for analysis. The application allows users to interact with the data through filters such as applicant age and income range, and it supports visual analysis of approval and denial outcomes by county, lender, income band, and loan amount.
 
 
 ## Team Members
@@ -24,6 +23,7 @@ MortgageMatch has four main layers:
    - joins lender names to HMDA using `lei`
    - joins county names using `county_code`
    - joins ACS indicators to the mortgage dataset by `county_name`
+   - leaves applications with no reported income out of the income bands
    - creates analysis fields such as `outcome`, `outcome_binary`, `income_band`, and `loan_amount_band`
 
 3. **Analysis and metrics**
@@ -32,19 +32,47 @@ MortgageMatch has four main layers:
    - supports lender- and county-level comparisons
 
 4. **Interactive output**
-   - slicers in the app for applicant age and income range
-   - dashboard charts for income, purpose, loan amount, lender outcomes, heatmaps, and scatterplots
+   - **Overview** page: statewide KPIs, a county map of denial rates, top counties and lenders by denial rate, and heatmaps by income and loan amount
+   - **MortgageMatch** page: filters for applicant age and income range, with the top counties and lenders by approval rate and by number of approvals (only counties and lenders with at least 50 matching applications are ranked)
 
 
-## Screenshot
-[Link from github](https://github.com/uchicago-2026-capp30122/project-data-4-decisions/tree/main/screenshots)
+## Screenshots
+![Overview page](screenshots/1.%20Screenshot.png)
+![County map](screenshots/2.%20Screenshot.png)
+![MortgageMatch page](screenshots/3.%20Screenshot.png)
 
 
 ## How to Run
-These are the intended command-line steps for the final project. To run this following commands, you need to be in directory “project-data-4-decisions”:
-uv run python -m src.mortgagematch.get_all
-uv run python -m src.mortgagematch.processed
+Run these commands from the root of the repository. They need [uv](https://docs.astral.sh/uv/).
+
+The processed data is already in `src/data`, so you can start the dashboard right away:
+
+```bash
+uv sync
 uv run python -m src.mortgagematch.app
+```
+
+Then open http://127.0.0.1:8050 in your browser.
+
+To download fresh data and rebuild every file in `src/data` (the HMDA download is about 100 MB and can take a few minutes):
+
+```bash
+uv run python -m src.mortgagematch.get_all
+```
+
+To rebuild only the processed files from the raw data:
+
+```bash
+uv run python -m src.mortgagematch.processed
+uv run python -m src.mortgagematch.metrics
+```
+
+To run the tests and the linter:
+
+```bash
+uv run pytest
+uv run ruff check .
+```
 
 
 ## Data Sources

@@ -9,11 +9,22 @@ BASE = f"https://api.census.gov/data/{ACS_YEAR}/acs/acs5"
 
 #we are keeping more factors now for any need later
 VARS = {
-    "B01003_001E": "population", "B19013_001E": "median_household_income","B17001_002E": "poverty_count",
-    "B17001_001E": "poverty_universe","B23025_005E": "unemployed","B23025_003E": "labor_force","B15003_022E": "bachelors",
-    "B15003_023E": "masters","B15003_024E": "professional","B15003_025E": "doctorate","B15003_001E": "education_universe",
-    "B25003_002E": "owner_occupied","B25003_003E": "renter_occupied","B25003_001E": "occupied_housing_units",
-    "B25064_001E": "median_gross_rent","B25077_001E": "median_home_value",
+    "B01003_001E": "population",
+    "B19013_001E": "median_household_income",
+    "B17001_002E": "poverty_count",
+    "B17001_001E": "poverty_universe",
+    "B23025_005E": "unemployed",
+    "B23025_003E": "labor_force",
+    "B15003_022E": "bachelors",
+    "B15003_023E": "masters",
+    "B15003_024E": "professional",
+    "B15003_025E": "doctorate",
+    "B15003_001E": "education_universe",
+    "B25003_002E": "owner_occupied",
+    "B25003_003E": "renter_occupied",
+    "B25003_001E": "occupied_housing_units",
+    "B25064_001E": "median_gross_rent",
+    "B25077_001E": "median_home_value",
 }
 
 
@@ -40,7 +51,6 @@ def get_acs_il_counties():
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
     # computing the ratios which will be used for visualization
- 
     df["poverty_rate"] = (df["poverty_count"] / df["poverty_universe"]).round(4)
     df["unemployment_rate"] = (df["unemployed"] / df["labor_force"]).round(4)
 
@@ -66,7 +76,7 @@ def get_il_county_names():
     #5 digits and for others the first 2 '17' is not there.
     df["county"] = df["county"].astype(str)
     df["county"] = df["county"].str.zfill(3)
-    # now adding the state code before the the above to make it consistent
+    # now adding the state code before the above to make it consistent
     df["county_code"] = STATE_FIPS + df["county"]
     df = df[["county_code", "NAME"]].rename(columns={"NAME": "county_name"})
     df["county_name"] = df["county_name"].str.removesuffix(", Illinois")

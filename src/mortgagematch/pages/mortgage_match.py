@@ -7,41 +7,32 @@
 #https://dash.plotly.com/dash-core-components/rangeslider
 #https://dash.plotly.com/basic-callbacks
 
-import numpy as np
 import pandas as pd
-from dash import Input, Output, dcc, html, register_page, callback
+from dash import Input, Output, callback, dcc, html, register_page
 
-from src.mortgagematch.config import PROCESSED_DIR
+from src.mortgagematch.config import FILENAME, MIN_LENDER_N, PROCESSED_DIR
 
 register_page(__name__, path="/mortgage-match", title="MortgageMatch")
 
-HMDA_PATH = PROCESSED_DIR / "hmda_il_2024_main.csv"
+HMDA_PATH = PROCESSED_DIR / FILENAME
 
-df = pd.read_csv(HMDA_PATH)
+# HMDA age groups, youngest first. 8888 means "not applicable" (for example
+# when the applicant is a business), so it is not offered as a filter.
+AGE_ORDER = ["<25", "25-34", "35-44", "45-54", "55-64", "65-74", ">74"]
 
-if "outcome_binary" not in df.columns:
-    df["outcome_binary"] = np.nan
+# income in HMDA is in thousands of dollars. The slider stops at INCOME_CAP and
+# the top position means "this much or more", so very high incomes still count.
+INCOME_CAP = 500
+INCOME_STEP = 10
 
-if "action_taken" in df.columns:
-    df.loc[df["action_taken"] == 1, "outcome_binary"] = 1
-    df.loc[df["action_taken"] == 3, "outcome_binary"] = 0
+# counties and lenders need this many applications to appear in the rankings,
+# so a lender with one approved application does not show up with 100%
+MIN_APPS = MIN_LENDER_N
 
-applicant_age_options = []
-if "applicant_age" in df.columns:
-    applicant_age_options = list(df["applicant_age"].dropna().astype(str).unique())
-    #to remove 8888 which somehow stayed inside after data cleansing part
-    if "8888" in applicant_age_options:
-        applicant_age_options.remove("8888")
-    applicant_age_options.sort()
+df = pd.read_csv(HMDA_PATH, low_memory=False)
+df["applicant_age"] = df["applicant_age"].astype(str)
 
-income_clean = []
-if "income" in df.columns:
-    income_clean = list(df["income"].dropna())
-
-income_min = 0
-income_max = 0
-if len(income_clean) > 0:
-    income_max = int(max(income_clean))
+applicant_age_options = [a for a in AGE_ORDER if a in set(df["applicant_age"])]
 
 # layout parts
 header = html.Header([
@@ -75,14 +66,22 @@ filters = html.Div([
         ),
     ]),
     html.Div([
-        html.Label("Income Range", className="kpi-label"),
+        html.Label("Income Range ($ thousands)", className="kpi-label"),
         dcc.RangeSlider(
             id="income_range_filter",
-            min=income_min,
-            max=income_max,
-            step=1,
-            value=[income_min, income_max],
-            tooltip={"placement": "bottom", "always_visible": True}
+            min=0,
+            max=INCOME_CAP,
+            step=INCOME_STEP,
+            value=[0, INCOME_CAP],
+            marks={
+                0: "$0",
+                100: "$100k",
+                200: "$200k",
+                300: "$300k",
+                400: "$400k",
+                INCOME_CAP: f"${INCOME_CAP}k+",
+            },
+            tooltip={"placement": "bottom", "always_visible": True},
         ),
     ]),
 ], className="insight-box")
@@ -96,6 +95,53 @@ layout = html.Div([
 ])
 
 
+def filter_applications(data, ages, income_range):
+    """Keep the applications that match the chosen ages and income range."""
+    low, high = income_range
+    keep = data["applicant_age"].isin(ages or []) & (data["income"] >= low)
+    if high < INCOME_CAP:
+        keep &= data["income"] <= high
+    return data[keep]
+
+
+def rankings(data, group):
+    """Approval rate and number of approvals for each county or lender."""
+    out = data.groupby(group).agg(
+        applications=("outcome_binary", "size"),
+        approvals=("outcome_binary", "sum"),
+        approval_rate=("outcome_binary", "mean"),
+    )
+    return out[out["applications"] >= MIN_APPS].reset_index()
+
+
+def make_card(title, table_df, name_col, value_col):
+    rows = []
+    for i, row in enumerate(table_df.itertuples(index=False)):
+        value = getattr(row, value_col)
+        shown = f"{value:.1%}" if value_col == "approval_rate" else f"{int(value):,}"
+        rows.append(html.Tr([
+            html.Td(f"{i + 1}.", className="mm-table-num"),
+            html.Td(getattr(row, name_col)),
+            html.Td(shown),
+            html.Td(f"{int(row.applications):,}"),
+        ]))
+
+    value_header = "Approval Rate" if value_col == "approval_rate" else "Approvals"
+    headers = html.Tr([
+        html.Th(""),
+        html.Th(name_col.replace("_name", "").title()),
+        html.Th(value_header),
+        html.Th("Applications"),
+    ])
+
+    table = html.Table([html.Thead(headers), html.Tbody(rows)], className="mm-table")
+
+    return html.Div([
+        html.Div(title, className="chart-eyebrow"),
+        table,
+    ], className="chart-card")
+
+
 #  callback
 @callback(
     Output("filter_summary", "children"),
@@ -103,74 +149,38 @@ layout = html.Div([
     Input("income_range_filter", "value"),
 )
 def update_filters(applicant_age_value, income_range_value):
-    d = df.copy()
+    d = filter_applications(df, applicant_age_value, income_range_value)
 
-    #filtering by applicant age
-    if "applicant_age" in d.columns:
-        d = d[d["applicant_age"].astype(str).isin(applicant_age_value)]
+    counties = rankings(d, "county_name")
+    lenders = rankings(d, "lender_name")
 
-    #filtering by income range
-    if "income" in d.columns:
-        min_income = income_range_value[0] / 1000
-        max_income = income_range_value[1] / 1000
-        d = d[d["income"] >= min_income]
-        d = d[d["income"] <= max_income]
+    if counties.empty and lenders.empty:
+        return html.Div(
+            "No applications match these filters. Try more age groups or a wider income range.",
+            className="insight-box",
+        )
 
-    county = d.groupby("county_name")["outcome_binary"]
-    county_rate = county.mean().reset_index()
-    county_approvals = county.sum().reset_index()
-
-    #top 10 counties as a result
-    top_county_rate = county_rate.sort_values("outcome_binary", ascending=False).head(10)
-    top_county_volume = county_approvals.sort_values("outcome_binary", ascending=False).head(10)
-
-    lender = d.groupby("lender_name")["outcome_binary"]
-    lender_rate = lender.mean().reset_index()
-    lender_approvals = lender.sum().reset_index()
-
-    #top 10 lenders as a result
-    top_lender_rate = lender_rate.sort_values("outcome_binary", ascending=False).head(10)
-    top_lender_volume = lender_approvals.sort_values("outcome_binary", ascending=False).head(10)
-
-    def make_card(title, table_df):
-        table_df = table_df.copy()
-        if "outcome_binary" in table_df.columns:
-            if table_df["outcome_binary"].max() <= 1:
-                table_df["outcome_binary"] = (table_df["outcome_binary"] * 100).round(1).astype(str) + "%"
-                table_df = table_df.rename(columns={"outcome_binary": "Approval Rate"})
-            else:
-                table_df["outcome_binary"] = table_df["outcome_binary"].astype(int)
-                table_df = table_df.rename(columns={"outcome_binary": "Approvals"})
-
-        rows = [
-            html.Tr([
-                html.Td(str(i + 1) + ".", className="mm-table-num"),
-                *[html.Td(str(v)) for v in row.values],
-            ])
-            for i, (_, row) in enumerate(table_df.iterrows())
-        ]
-
-        headers = html.Tr([
-            html.Th(""),
-            *[html.Th(col) for col in table_df.columns],
-        ])
-
-        table = html.Table([html.Thead(headers), html.Tbody(rows)], className="mm-table")
-
-        return html.Div([
-            html.Div(title, className="chart-eyebrow"),
-            table,
-        ], className="chart-card")
+    def top(table, col):
+        return table.sort_values(col, ascending=False).head(10)
 
     counties_grid = html.Div([
-        make_card("Top 10 Counties by Approval Rate", top_county_rate),
-        make_card("Top 10 Counties by Total Approvals", top_county_volume),
+        make_card("Top 10 Counties by Approval Rate",
+                  top(counties, "approval_rate"), "county_name", "approval_rate"),
+        make_card("Top 10 Counties by Total Approvals",
+                  top(counties, "approvals"), "county_name", "approvals"),
     ], className="charts-grid")
 
     lenders_grid = html.Div([
-        make_card("Top 10 Lenders by Approval Rate", top_lender_rate),
-        make_card("Top 10 Lenders by Total Approvals", top_lender_volume),
+        make_card("Top 10 Lenders by Approval Rate",
+                  top(lenders, "approval_rate"), "lender_name", "approval_rate"),
+        make_card("Top 10 Lenders by Total Approvals",
+                  top(lenders, "approvals"), "lender_name", "approvals"),
     ], className="charts-grid")
 
-    result = html.Div([counties_grid, html.Br(), lenders_grid])
-    return result
+    note = html.P(
+        f"{len(d):,} applications match. Counties and lenders with fewer than "
+        f"{MIN_APPS} matching applications are left out of the rankings.",
+        className="kpi-sub",
+    )
+
+    return html.Div([note, counties_grid, html.Br(), lenders_grid])

@@ -3,8 +3,7 @@
 import altair as alt
 import polars as pl
 
-# order for income buckets (low to high)
-INCOME_ORDER = ["<50k", "50-100k", "100-150k", "150k+"]
+from .processed import INCOME_ORDER
 
 # load county borders from the web (US TopoJSON)
 geo = alt.topo_feature(
@@ -33,7 +32,7 @@ def by_income_band(df: pl.DataFrame) -> pl.DataFrame:
 def county_map(df: pl.DataFrame) -> alt.Chart:
     """Map of Illinois counties colored by denial rate."""
 
-    # calculate approval rate and denialper county
+    # calculate approval rate and denial rate per county
     county_stats = (
         df
         .filter(pl.col("county_code").is_not_null())
@@ -54,7 +53,11 @@ def county_map(df: pl.DataFrame) -> alt.Chart:
     .mark_geoshape(stroke="white", strokeWidth=0.8)
     .transform_lookup(
         lookup="id",
-        from_=alt.LookupData(county_stats, key="county_code", fields=[ "county_name", "approval_rate", "denial_rate", "total"]),
+        from_=alt.LookupData(
+            county_stats,
+            key="county_code",
+            fields=["county_name", "approval_rate", "denial_rate", "total"],
+        ),
     )
     .transform_filter("datum.id >= 17000 && datum.id < 18000")
     .encode(
