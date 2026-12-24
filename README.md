@@ -4,6 +4,8 @@ An interactive dashboard of 2024 mortgage approvals and denials across Illinois 
 
 **Live demo:** https://mortgagematch.onrender.com (on a free server that sleeps when idle, so the first visit can take about a minute to load).
 
+![The overview page: 268,665 Illinois mortgage applications in 2024, with approval and denial rates](screenshots/overview.png)
+
 This is my copy of our team project for Data for Decisions (CAPP 30122) at the University of Chicago, with fixes I made after the course: the Census indicators now join correctly, applications with no reported income stay out of the income groups, the income filter works on the right scale, and lender rankings need at least 50 applications. The original is at [uchicago-2026-capp30122/project-data-4-decisions](https://github.com/uchicago-2026-capp30122/project-data-4-decisions).
 
 ## Final Abstract
@@ -43,9 +45,9 @@ MortgageMatch has four main layers:
 
 
 ## Screenshots
-![Overview page](screenshots/1.%20Screenshot.png)
-![County map](screenshots/2.%20Screenshot.png)
-![MortgageMatch page](screenshots/3.%20Screenshot.png)
+![Overview page with the county map of denial rates](screenshots/1.%20Screenshot.png)
+![Overview charts: denial rates by county, lender, income and loan amount](screenshots/2.%20Screenshot.png)
+![MortgageMatch page: top counties and lenders for the chosen ages and incomes](screenshots/3.%20Screenshot.png)
 
 
 ## How to Run
