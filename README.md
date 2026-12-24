@@ -2,6 +2,8 @@
 
 An interactive dashboard of 2024 mortgage approvals and denials across Illinois counties, lenders and income groups.
 
+**Live demo:** https://mortgagematch.onrender.com (on a free server that sleeps when idle, so the first visit can take about a minute to load).
+
 This is my copy of our team project for Data for Decisions (CAPP 30122) at the University of Chicago, with fixes I made after the course: the Census indicators now join correctly, applications with no reported income stay out of the income groups, the income filter works on the right scale, and lender rankings need at least 50 applications. The original is at [uchicago-2026-capp30122/project-data-4-decisions](https://github.com/uchicago-2026-capp30122/project-data-4-decisions).
 
 ## Final Abstract
