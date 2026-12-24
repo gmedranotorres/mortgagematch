@@ -1,0 +1,13 @@
+# Render Blueprint: the live MortgageMatch demo on Render's free plan.
+# In Render: New > Blueprint > choose this repository > Apply.
+services:
+  - type: web
+    name: mortgagematch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn src.mortgagematch.app:server --workers 1 --timeout 120 --bind 0.0.0.0:$PORT
+    healthCheckPath: /
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.7

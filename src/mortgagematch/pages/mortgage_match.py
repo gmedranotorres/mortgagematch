@@ -29,8 +29,13 @@ INCOME_STEP = 10
 # so a lender with one approved application does not show up with 100%
 MIN_APPS = MIN_LENDER_N
 
-df = pd.read_csv(HMDA_PATH, low_memory=False)
-df["applicant_age"] = df["applicant_age"].astype(str)
+# only the columns this page uses, with repeated names stored once (category),
+# so the app fits in a small server's memory
+df = pd.read_csv(
+    HMDA_PATH,
+    usecols=["applicant_age", "income", "outcome_binary", "county_name", "lender_name"],
+    dtype={"applicant_age": str, "county_name": "category", "lender_name": "category"},
+)
 
 applicant_age_options = [a for a in AGE_ORDER if a in set(df["applicant_age"])]
 
@@ -106,7 +111,7 @@ def filter_applications(data, ages, income_range):
 
 def rankings(data, group):
     """Approval rate and number of approvals for each county or lender."""
-    out = data.groupby(group).agg(
+    out = data.groupby(group, observed=True).agg(
         applications=("outcome_binary", "size"),
         approvals=("outcome_binary", "sum"),
         approval_rate=("outcome_binary", "mean"),

@@ -17,9 +17,13 @@ from src.mortgagematch.static_graphs import (
 register_page(__name__, path="/", title="Illinois HMDA 2024")
 
 
+# the only columns this page uses; loading just these keeps memory low
+HOME_COLS = ["lei", "county_code", "county_name", "outcome_binary", "loan_amount", "income_band"]
+
+
 def load_data(path: str = str(PROCESSED_DIR / FILENAME)) -> pl.DataFrame:
     """Load the processed HMDA CSV."""
-    return pl.read_csv(path, infer_schema_length=10_000)
+    return pl.read_csv(path, columns=HOME_COLS, infer_schema_length=10_000)
 
 
 def compute_kpis(df: pl.DataFrame) -> dict:

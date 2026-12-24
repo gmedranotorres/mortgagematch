@@ -11,6 +11,7 @@ dependencies = [
   "polars>=1.38.1",
   "altair>=6.0.0",
   "dash-vega-components>=0.11.0",
+  "gunicorn>=27.0.1",
 ]
 
 [dependency-groups]

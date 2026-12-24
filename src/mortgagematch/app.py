@@ -9,6 +9,9 @@ app = dash.Dash(
     title="Illinois HMDA 2024",
 )
 
+# the WSGI server that gunicorn runs in production
+server = app.server
+
 app.layout = html.Div([
     dash.page_container,
 ], className="page-wrapper")
